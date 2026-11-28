@@ -1,0 +1,71 @@
+name: Fedora installation verification
+on:
+  push:
+    branches: [codex/fedora-install-verification-20261128]
+permissions: {}
+jobs:
+  fedora:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install the Fedora package and verify directory learning
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull registry.fedoraproject.org/fedora:44
+          docker image inspect --format '{{index .RepoDigests 0}}' registry.fedoraproject.org/fedora:44
+          docker run --rm -i registry.fedoraproject.org/fedora:44 bash -s <<'FEDORA'
+          set -euo pipefail
+          cat /etc/fedora-release
+          uname -m
+          dnf -y install zoxide fish zsh fzf python3-pexpect
+          rpm -q zoxide
+          command -v zoxide
+          zoxide --version
+          fzf --version
+          mkdir -p ~/.config/fish
+          cat >> ~/.bashrc <<'BASHRC'
+          eval "$(zoxide init bash)"
+          BASHRC
+          cat > ~/.zshrc <<'ZSHRC'
+          eval "$(zoxide init zsh)"
+          ZSHRC
+          cat > ~/.config/fish/config.fish <<'FISHRC'
+          zoxide init fish | source
+          FISHRC
+          python3 - <<'PYTEST'
+          import os
+          from pathlib import Path
+          import tempfile
+          import pexpect
+
+          with tempfile.TemporaryDirectory(prefix="fedora-zoxide-") as folder:
+              base = Path(folder)
+              target = base / "project-zoxide-demo"
+              target.mkdir()
+              for flavor in ["bash", "zsh", "fish"]:
+                  env = {**os.environ, "TERM": "dumb", "_ZO_DATA_DIR": str(base / flavor)}
+                  with pexpect.spawn(flavor, ["-i"], env=env, encoding="utf-8", timeout=12) as shell:
+                      def step(command):
+                          shell.sendline(command + r" && printf '\n__DONE__\n'")
+                          try:
+                              shell.expect(r"(?m)^__DONE__\r?$")
+                          except pexpect.ExceptionPexpect:
+                              print(shell.before)
+                              raise
+                          return shell.before
+                      assert "function" in step("type z").lower()
+                      step(f'cd "{target}"')
+                      step(f'cd "{base}"')
+                      query = step("zoxide query project-zoxide-demo")
+                      assert str(target) + "\r\n" in query, query
+                      jump = step("z project-zoxide-demo && pwd")
+                      assert str(target) + "\r\n" in jump, jump
+                      print(f"{flavor}: z is a function, query and pwd both returned {target}")
+          PYTEST
+          dnf -y remove zoxide
+          if command -v zoxide; then
+            exit 1
+          fi
+          echo 'DNF removal: zoxide is no longer on PATH'
+          FEDORA
