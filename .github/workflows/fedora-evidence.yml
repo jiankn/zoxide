@@ -64,7 +64,9 @@ jobs:
                       print(f"{flavor}: z is a function, query and pwd both returned {target}")
           PYTEST
           dnf -y remove zoxide
-          if command -v zoxide; then
+          hash -r
+          test ! -e /usr/bin/zoxide
+          if rpm -q zoxide || command -v zoxide; then
             exit 1
           fi
           echo 'DNF removal: zoxide is no longer on PATH'
