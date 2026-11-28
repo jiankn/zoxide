@@ -1,4 +1,3 @@
-import SetupBuilder from '@/components/SetupBuilder/SetupBuilder';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { generateMultilingualMetadata } from '@/lib/seo/metadata';
 import { Link, routing } from '@/i18n/routing';
@@ -119,7 +118,9 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
           </p>
         </div>
 
-        <SetupBuilder locale={locale} variant="compact" />
+        <Link href="/#setup-builder" className="inline-block font-semibold text-blue-700 underline">
+          {locale === 'zh' ? '通过包管理器安装并验证 Shell 配置' : locale === 'ja' ? 'パッケージ管理ツールで導入し、シェルの動作を確認' : 'Install with a package manager and verify your shell setup'} →
+        </Link>
 
         <section aria-labelledby="official-release-downloads">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">

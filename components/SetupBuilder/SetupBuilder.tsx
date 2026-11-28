@@ -14,22 +14,18 @@ import TestReceipt from './TestReceipt';
 // 测试矩阵等其他组件通过这个事件切换生成器
 export const SETUP_CHOICE_EVENT = 'zoxide:setup-choice';
 
-interface Props {
-  locale: string;
-  initial?: SetupChoice;
-  // full：首页（右栏症状列表 + 回执，同步网址参数）；compact：教程页顶部的预选版
-  variant?: 'full' | 'compact';
-}
+const stepAnchors = {
+  install: 'install-zoxide', hook: 'activate-zoxide', check: 'check-zoxide',
+  visit: 'first-zoxide-session', jump: 'verify-directory-learning',
+};
 
-export default function SetupBuilder({ locale, initial = defaultChoice, variant = 'full' }: Props) {
+export default function SetupBuilder({ locale }: { locale: string }) {
   const id = useId();
-  const [choice, setChoice] = useState<SetupChoice>(initial);
+  const [choice, setChoice] = useState<SetupChoice>(defaultChoice);
   const t = (en: string, zh: string, ja: string) => words(locale, en, zh, ja);
-  const full = variant === 'full';
 
   // 首页读取网址参数（?os=ubuntu&shell=zsh），静态页面先渲染默认组合，再在浏览器里切换
   useEffect(() => {
-    if (!full) return;
     const params = Object.fromEntries(new URLSearchParams(window.location.search));
     // 只能在挂载后读网址，否则服务端和浏览器渲染结果不一致
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -37,11 +33,11 @@ export default function SetupBuilder({ locale, initial = defaultChoice, variant 
     const onPick = (e: Event) => setChoice((e as CustomEvent<SetupChoice>).detail);
     window.addEventListener(SETUP_CHOICE_EVENT, onPick);
     return () => window.removeEventListener(SETUP_CHOICE_EVENT, onPick);
-  }, [full]);
+  }, []);
 
   const update = (next: SetupChoice) => {
     setChoice(next);
-    if (full) window.history.replaceState(null, '', `?${choiceQuery(next)}${window.location.hash}`);
+    window.history.replaceState(null, '', `?${choiceQuery(next)}${window.location.hash}`);
   };
 
   const platform = osList.find(o => o.id === choice.os)!;
@@ -94,7 +90,7 @@ export default function SetupBuilder({ locale, initial = defaultChoice, variant 
   const route = (
     <ol className="relative m-0 list-none p-0 before:absolute before:bottom-5 before:left-[15px] before:top-3.5 before:w-2 before:rounded before:bg-[var(--line)] before:transition-colors before:duration-300 before:content-['']" aria-label={t('Setup steps', '配置步骤', '設定手順')}>
       {stops.map((stop, index) => (
-        <li key={stop.id} className="relative pb-6 pl-14 last:pb-0">
+        <li key={stop.id} id={stepAnchors[stop.id]} className="relative scroll-mt-24 pb-6 pl-14 last:pb-0">
           <span className="absolute left-[5px] top-0.5 h-7 w-7 rounded-full border-[6px] border-ink bg-paper" aria-hidden="true" />
           <h3 className="text-[19px] font-extrabold leading-snug text-ink">
             <span className="sr-only">{t('Step', '第', 'ステップ')} {index + 1}{t(': ', ' 步：', '：')}</span>{stop.title}
@@ -106,20 +102,6 @@ export default function SetupBuilder({ locale, initial = defaultChoice, variant 
       ))}
     </ol>
   );
-
-  if (!full) {
-    return (
-      <section style={lineStyle} className="my-8 rounded-[14px] border-[1.5px] border-rule bg-[var(--background)] p-5 md:p-6" aria-label={t('Commands for your setup', '按你的环境生成命令', '環境別のコマンド')}>
-        <h2 className="text-2xl font-extrabold tracking-[-0.01em] text-ink">{t('Commands for your setup', '按你的环境生成命令', '環境別のコマンド')}</h2>
-        <p className="mb-4 mt-1 text-[15px] text-ink-soft">{t('Change the system or shell to update every step below.', '切换系统或 Shell，下面每一步都会跟着变。', 'OS やシェルを切り替えると、下の手順がすべて更新されます。')}</p>
-        {controls}
-        <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-          {route}
-          <div className="lg:sticky lg:top-24 lg:self-start"><TestReceipt receipt={receipt} locale={locale} /></div>
-        </div>
-      </section>
-    );
-  }
 
   const symptoms = [
     { href: primary.commandNotFound, title: <code className="font-mono text-[14px]">z: command not found</code>, text: t('The init line did not run in this shell', '这个 Shell 没有执行初始化那一行', 'このシェルで初期化行が実行されていません') },
@@ -138,6 +120,9 @@ export default function SetupBuilder({ locale, initial = defaultChoice, variant 
           {t('Full write-up for this system: ', '这个系统的完整教程：', 'この OS の詳しい手順：')}
           <Link href={platform.guide} className="font-semibold text-ink underline decoration-[var(--line)] decoration-2">{platform.name}</Link>
         </p>
+        <Link href="/contact" className="mt-2 inline-block text-sm text-ink-soft underline">
+          {t('Report a step that failed on your machine', '反馈在你机器上失败的步骤', '手元で失敗した手順を報告')}
+        </Link>
       </div>
       <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
         <TestReceipt receipt={receipt} locale={locale} />

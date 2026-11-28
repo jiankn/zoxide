@@ -1000,11 +1000,11 @@
     "description": "Contact the zoxide.org team for questions, feedback, bug reports, or collaboration. Reach us via email or GitHub.",
     "email": {
       "title": "Email",
-      "description": "For general inquiries, feedback, or bug reports."
+      "description": "Send guide corrections or your test result to Jacky Jian. Include your OS, shell, and the step that failed."
     },
     "github": {
       "title": "GitHub",
-      "description": "Report issues, contribute code, or browse the source."
+      "description": "Report a bug in the zoxide command-line tool to its upstream maintainers."
     },
     "website": {
       "title": "Website",
@@ -1012,7 +1012,7 @@
     },
     "responseTime": {
       "title": "Response Time",
-      "description": "We typically respond within 1-2 business days. For urgent issues, please file a GitHub issue."
+      "description": "We typically reply to website feedback within 1–2 business days."
     },
     "faqSection": {
       "title": "Frequently Asked Questions",
@@ -1026,7 +1026,7 @@
       },
       "q3": {
         "question": "Can I contribute content to this website?",
-        "answer": "Yes! We welcome contributions such as tutorials, translations, and blog posts. Please reach out via email or GitHub."
+        "answer": "Email support@zoxide.org with your proposed tutorial, translation, or correction."
       }
     },
     "disclaimer": {

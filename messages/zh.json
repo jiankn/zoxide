@@ -1008,11 +1008,11 @@
     "description": "联系 zoxide.org 团队，咨询问题、提交反馈、报告 Bug 或进行合作。通过邮箱或 GitHub 联系我们。",
     "email": {
       "title": "电子邮件",
-      "description": "用于一般咨询、反馈或 Bug 报告。"
+      "description": "给 Jacky Jian 发送指南纠错或测试结果。请注明系统、Shell 和失败的步骤。"
     },
     "github": {
       "title": "GitHub",
-      "description": "提交 Issue、贡献代码或浏览源码。"
+      "description": "向上游维护者报告 zoxide 命令行工具本身的问题。"
     },
     "website": {
       "title": "网站",
@@ -1020,7 +1020,7 @@
     },
     "responseTime": {
       "title": "响应时间",
-      "description": "我们通常在 1-2 个工作日内回复。紧急问题请提交 GitHub Issue。"
+      "description": "本站反馈通常在 1–2 个工作日内回复。"
     },
     "faqSection": {
       "title": "常见问题",
@@ -1034,7 +1034,7 @@
       },
       "q3": {
         "question": "我可以为本网站贡献内容吗？",
-        "answer": "当然可以！我们欢迎教程、翻译和博客文章等贡献。请通过邮箱或 GitHub 联系我们。"
+        "answer": "请把教程、翻译或纠错建议发到 support@zoxide.org。"
       }
     },
     "disclaimer": {

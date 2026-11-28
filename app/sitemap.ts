@@ -22,6 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const taskRestructureDate = '2026-11-08';
   const taskRestructurePaths = new Set(['/download', '/tutorials', '/blog', '/tools/zoxide-doctor', '/about', '/blog/zoxide-not-working']);
   // 2026-11-08 改版：首页配置生成器、新增排名模拟器
+  const setupRevisionDate = '2026-11-26';
+  const revisedStaticPages = new Set(['', '/download', '/contact', '/blog', '/tutorials']);
+  const revisedInstallGuides = new Set(['install-macos', 'install-windows', 'install-ubuntu', 'install-arch-nixos']);
   const redesignDate = '2026-11-08';
   const redesignPaths = new Set(['', '/download', '/tools/ranking-simulator']);
   const correctedPaths = new Set([
@@ -100,7 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       staticPages.push({
         url,
-        lastModified: redesignPaths.has(route.path)
+        lastModified: revisedStaticPages.has(route.path) ? setupRevisionDate : redesignPaths.has(route.path)
           ? redesignDate
           : taskRestructurePaths.has(route.path)
           ? taskRestructureDate
@@ -167,7 +170,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       tutorialPages.push({
         url,
-        lastModified: tutorial.updated || (correctedPaths.has(`${locale}:/tutorials/${tutorial.slug}`)
+        lastModified: revisedInstallGuides.has(tutorial.slug) ? setupRevisionDate : tutorial.updated || (correctedPaths.has(`${locale}:/tutorials/${tutorial.slug}`)
           ? correctionLastModified
           : retestedTutorialSlugs.has(tutorial.slug)
           ? unofficialGuideLastModified

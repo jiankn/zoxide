@@ -9,7 +9,7 @@ export function taskGroups(locale: string) {
   const p = getPrimaryPaths(locale);
   return [
     { title: t('Install and set up', '安装与设置', '導入と設定'), description: t('Get the binary, load your shell, and make a first jump.', '安装程序、初始化 Shell，并完成首次跳转。', '導入からシェル初期化、最初のジャンプまで。'), links: [
-      { href: '/download', title: t('Choose your system and shell', '选择系统与 Shell', 'OS とシェルを選ぶ') },
+      { href: '/', title: t('Choose your system and shell', '选择系统与 Shell', 'OS とシェルを選ぶ') },
       { href: '/tutorials/install-windows', title: 'Windows · PowerShell' },
       { href: '/tutorials/install-macos', title: 'macOS · Zsh' },
       { href: '/tutorials/install-ubuntu', title: 'Ubuntu · Bash' },

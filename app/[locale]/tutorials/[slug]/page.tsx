@@ -12,15 +12,13 @@ import { getTutorialContentOverride } from "@/data/tutorial-content-overrides";
 import GuideLinks from "@/components/GuideLinks/GuideLinks";
 import Breadcrumbs from "@/components/Breadcrumbs/Breadcrumbs";
 import { getContentRedirect, localizePath } from '@/data/search-intents';
-import SetupBuilder from "@/components/SetupBuilder/SetupBuilder";
-import { defaultChoice, type SetupChoice } from "@/data/setup-matrix";
+import { Link } from '@/i18n/routing';
 
-// 安装教程顶部嵌入预选好系统的配置生成器
-const builderPresets: Record<string, SetupChoice> = {
-  'install-macos': { ...defaultChoice, os: 'macos', shell: 'zsh' },
-  'install-windows': { ...defaultChoice, os: 'windows', shell: 'powershell' },
-  'install-ubuntu': { ...defaultChoice, os: 'ubuntu', shell: 'bash' },
-  'install-arch-nixos': { ...defaultChoice, os: 'arch', shell: 'bash' },
+const setupLinks: Record<string, string> = {
+  'install-macos': '/?os=macos&shell=zsh#setup-builder',
+  'install-windows': '/?os=windows&shell=powershell#setup-builder',
+  'install-ubuntu': '/?os=ubuntu&shell=bash#setup-builder',
+  'install-arch-nixos': '/?os=arch&shell=bash#setup-builder',
 };
 
 interface TutorialPageProps {
@@ -170,10 +168,12 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
             </div>
           </header>
 
-          {builderPresets[slug] && (
-            <div className="mx-auto max-w-5xl">
-              <SetupBuilder locale={locale} variant="compact" initial={builderPresets[slug]} />
-            </div>
+          {setupLinks[slug] && (
+            <p className="mx-auto mb-6 max-w-3xl">
+              <Link href={setupLinks[slug]} className="font-semibold text-blue-700 underline">
+                {locale === 'zh' ? '打开配置生成器，验证目录学习' : locale === 'ja' ? '設定ツールでディレクトリが記録されるか確認' : 'Open the setup builder to check directory learning'} →
+              </Link>
+            </p>
           )}
 
           <article className="markdown-content max-w-3xl mx-auto">

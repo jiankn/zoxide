@@ -16,9 +16,9 @@ export default function TestReceipt({ receipt, locale, compact = false }: { rece
           {t('Not tested yet', '还没测过', '未検証')}
         </p>
         <p className="mt-2 text-[15px] leading-6 text-ink-soft">
-          {t('These commands follow the upstream README. We have not run this exact combination, so we do not claim it works.',
-            '这组命令按官方 README 写成。我们没有在这个组合上实际跑过，所以不保证可用。',
-            'このコマンドは公式 README に基づきます。この組み合わせは実際に試していないため、動作を保証しません。')}
+          {t('Use the checks below to verify this shell on your machine.',
+            '可用本页的验证步骤检查本机配置。',
+            'このページの手順で手元の環境の動作を確認できます。')}
         </p>
       </div>
     );
@@ -34,7 +34,7 @@ export default function TestReceipt({ receipt, locale, compact = false }: { rece
       <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('Test receipt', '测试回执', 'テスト記録')}</p>
       <p className="mt-2 flex items-center gap-2.5 text-xl font-extrabold text-ink">
         <span className={`inline-block h-3.5 w-3.5 rounded-full ${caution ? 'bg-[var(--state-caution)]' : 'bg-[var(--line)]'}`} aria-hidden="true" />
-        {caution ? t('Tested, with a caveat', '已测，有注意事项', '検証済み（注意あり）') : t('Tested on this setup', '这个组合实测过', 'この組み合わせで検証済み')}
+        {t('Shell initialization tested', '已验证 Shell 初始化', 'シェル初期化を検証済み')}
       </p>
       {receipt.caveat && <p className="mt-2 text-[15px] leading-6 text-ink-soft">{receipt.caveat[lang]}</p>}
       <dl className={`mt-3 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5 text-[15px] ${compact ? 'sm:grid-cols-[auto_1fr_auto_1fr]' : ''}`}>

@@ -1003,11 +1003,11 @@
     "description": "zoxide.org チームへのお問い合わせ、フィードバック、バグ報告、コラボレーション。メールまたは GitHub でご連絡ください。",
     "email": {
       "title": "メール",
-      "description": "一般的なお問い合わせ、フィードバック、バグ報告にご利用ください。"
+      "description": "ガイドの訂正や動作結果は Jacky Jian 宛てに、OS・シェル・失敗した手順を添えてお送りください。"
     },
     "github": {
       "title": "GitHub",
-      "description": "Issueの報告、コードの貢献、ソースの閲覧。"
+      "description": "zoxide コマンド自体の不具合は開発元に報告できます。"
     },
     "website": {
       "title": "ウェブサイト",
@@ -1015,7 +1015,7 @@
     },
     "responseTime": {
       "title": "応答時間",
-      "description": "通常 1～2 営業日以内に返信いたします。緊急の場合は GitHub Issue をご提出ください。"
+      "description": "サイトへのお問い合わせには通常 1～2 営業日以内に返信します。"
     },
     "faqSection": {
       "title": "よくある質問",
@@ -1029,7 +1029,7 @@
       },
       "q3": {
         "question": "本ウェブサイトにコンテンツを貢献できますか？",
-        "answer": "はい！チュートリアル、翻訳、ブログ記事などの貢献を歓迎します。メールまたは GitHub でお問い合わせください。"
+        "answer": "ガイド・翻訳・訂正の提案は support@zoxide.org にお送りください。"
       }
     },
     "disclaimer": {
