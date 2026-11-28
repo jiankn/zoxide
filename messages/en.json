@@ -413,6 +413,12 @@
         "level": "Intermediate",
         "category": "Installation Guide"
       },
+      "install-fedora": {
+        "title": "Install zoxide on Fedora with DNF",
+        "excerpt": "Install the Fedora zoxide package with DNF, configure Bash, Zsh or Fish, and verify that z learns and jumps to a directory.",
+        "duration": "5 min",
+        "level": "Beginner"
+      },
       "uninstall-zoxide": {
         "title": "How to uninstall zoxide completely",
         "excerpt": "Delete the init line first, then uninstall with brew, winget, scoop, cargo, apt or pacman and decide what to do with the database. Tested on macOS, Windows and Linux.",

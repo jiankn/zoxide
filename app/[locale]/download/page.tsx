@@ -3,6 +3,7 @@ import { generateMultilingualMetadata } from '@/lib/seo/metadata';
 import { Link, routing } from '@/i18n/routing';
 import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
 import { getPrimaryPaths } from '@/data/search-intents';
+import { words } from '@/data/task-guides';
 
 const englishDownloadCopy = {
   title: 'Zoxide download and install for Linux, macOS and Windows',
@@ -95,6 +96,11 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
 
   const pageTitle = locale === 'en' ? englishDownloadCopy.title : t('title');
   const pageDescription = locale === 'en' ? englishDownloadCopy.description : t('description');
+  const linuxGuides = [
+    { href: '/tutorials/install-ubuntu/', title: 'Ubuntu', method: 'APT' },
+    { href: '/tutorials/install-fedora/', title: 'Fedora', method: 'DNF' },
+    { href: '/tutorials/install-arch-nixos/', title: 'Arch Linux / NixOS', method: words(locale, 'pacman or Nix modules', 'pacman 或 Nix 模块', 'pacman または Nix モジュール') },
+  ];
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-12">
@@ -121,6 +127,22 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
         <Link href="/#setup-builder" className="inline-block font-semibold text-blue-700 underline">
           {locale === 'zh' ? '通过包管理器安装并验证 Shell 配置' : locale === 'ja' ? 'パッケージ管理ツールで導入し、シェルの動作を確認' : 'Install with a package manager and verify your shell setup'} →
         </Link>
+
+        <section id="linux-install" aria-labelledby="linux-install-title" className="border-t border-gray-200 pt-6">
+          <h2 id="linux-install-title" className="text-2xl font-bold text-gray-900">
+            {words(locale, 'Install zoxide on Linux', '在 Linux 上安装 zoxide', 'Linux に zoxide をインストールする')}
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {linuxGuides.map(({ href, title, method }) => (
+              <li key={href}>
+                <Link href={href} className="block rounded-xl border border-gray-200 p-4 text-gray-900 hover:border-blue-400">
+                  <span className="block font-semibold text-blue-700">{title}</span>
+                  <span className="mt-1 block text-sm text-gray-600">{method}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section aria-labelledby="official-release-downloads">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">

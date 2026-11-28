@@ -397,6 +397,12 @@
         "level": "中级",
         "category": "安装指南"
       },
+      "install-fedora": {
+        "title": "在 Fedora 上用 DNF 安装 zoxide",
+        "excerpt": "用 DNF 安装 Fedora 的 zoxide 软件包，配置 Bash、Zsh 或 Fish，再验证目录记录和跳转。",
+        "duration": "5 分钟",
+        "level": "初级"
+      },
       "uninstall-zoxide": {
         "title": "如何彻底卸载 zoxide",
         "excerpt": "先删 Shell 配置里的初始化行，再用 brew、winget、scoop、cargo、apt 或 pacman 卸载，最后决定数据库留不留。macOS、Windows、Linux 实测。",

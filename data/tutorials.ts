@@ -1,4 +1,5 @@
 import { linuxInstallationContent } from '@/data/linux-installation-content';
+import { fedoraInstallationContent } from '@/data/fedora-installation-content';
 import { uninstallContent } from '@/data/uninstall-content';
 
 // 教程数据类型
@@ -2050,6 +2051,16 @@ If you get permission errors:
     date: '2025-12-04',
     updated: '2026-10-09',
     content: linuxInstallationContent.en,
+  },
+  {
+    slug: 'install-fedora',
+    title: 'Install zoxide on Fedora with DNF',
+    excerpt: 'Install the Fedora zoxide package with DNF, configure Bash, Zsh or Fish, and verify that z learns and jumps to a directory.',
+    duration: '5 min',
+    level: 'Beginner',
+    category: '入门教程',
+    date: '2026-11-28',
+    content: fedoraInstallationContent.en,
   },
   {
     slug: 'uninstall-zoxide',
