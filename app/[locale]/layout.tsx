@@ -87,6 +87,13 @@ export default async function LocaleLayout({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <script
+          defer
+          src="https://www.pvuv.ai/f.js"
+          data-site="4pcYc9hH"
+          data-api="https://in.pvuv.ai"
+          data-adguard="balanced"
+        />
         {/* AdSense 账户归属验证，与 ads.txt 及广告脚本的发布商 ID 保持一致 */}
         <meta name="google-adsense-account" content="ca-pub-3562784107542460" />
         {/* Run before either Google tag, including the asynchronous AdSense tag. */}
