@@ -8,6 +8,7 @@ interface CodeBlockWrapperProps {
   children: ReactNode;
   className?: string;
   language?: string;
+  trackCopy?: boolean;
 }
 
 // 递归提取文本内容 - 处理 ReactMarkdown 传递的各种情况
@@ -59,7 +60,8 @@ function extractText(node: ReactNode): string {
 export default function CodeBlockWrapper({ 
   children, 
   className = '',
-  language = 'bash'
+  language = 'bash',
+  trackCopy,
 }: CodeBlockWrapperProps) {
   // 获取国际化翻译
   const t = useTranslations('common');
@@ -87,6 +89,7 @@ export default function CodeBlockWrapper({
       language={detectedLanguage}
       showPrompt={showPrompt}
       copyLabel={copyLabel}
+      trackCopy={trackCopy}
     />
   );
 }

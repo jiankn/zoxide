@@ -26,6 +26,14 @@
     "acceptAll": "Accept All",
     "rejectAll": "Reject Optional",
     "cookieSettings": "Cookie Settings",
+    "adsterra": {
+      "settings": "Adsterra settings",
+      "description": "Adsterra and its partners may use cookies and device information to deliver, personalize, and measure ads. Your choice does not affect access to the guides.",
+      "allow": "Allow Adsterra ads",
+      "decline": "Decline Adsterra ads",
+      "granted": "Adsterra ads are allowed.",
+      "denied": "Adsterra ads are disabled."
+    },
     "close": "Close",
     "github": "GitHub",
     "share": "Share",
@@ -896,7 +904,7 @@
   "privacyPolicy": {
     "title": "Privacy Policy",
     "description": "zoxide.org privacy policy explaining how we collect, use, and protect your personal information.",
-    "lastUpdated": "Last updated: September 30, 2026",
+    "lastUpdated": "Last updated: December 3, 2026",
     "sections": {
       "collection": {
         "title": "1. Information We Collect",
@@ -915,10 +923,12 @@
         "content": "Google's consent management platform (CMP) manages applicable consent messages and stores your choices. Analytics and advertising storage are denied by default; Google updates consent signals based on your choices. Where a message is displayed, you can consent, decline, or manage options. The footer Cookie Settings control is available once the Google privacy API loads and reopens the applicable European regulations message. If no consent update is received, storage remains denied. Google tags may send cookieless measurement pings while consent is denied."
       },
       "thirdParty": {
-        "title": "4. Google Services and Advertising",
+        "title": "4. Analytics and Advertising",
         "content": [
           "<strong>Google Analytics</strong>: We use Consent Mode to adjust measurement and cookie use to consent signals. Cookieless pings may be sent without consent. Google processes data under its own <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a>.",
           "<strong>Google AdSense</strong>: Google and its partners may use cookies or similar technologies to serve, limit, personalize, and measure ads, subject to applicable consent choices. Personalized ads may be based on prior visits to this or other websites.",
+          "<strong>Adsterra</strong>: With your separate permission, selected English desktop guides load a banner that may share your IP address, browser and device information, page URL, and cookie identifiers with Adsterra and its ad partners to deliver, personalize, measure, and protect ads against fraud. We remember your choice in this browser for up to 180 days. You can change it anytime under Adsterra settings. See <a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterra’s Privacy Policy</a>.",
+          "<strong>PVUV</strong>: Our site analytics measure page visits and, on selected English guides, successful copy actions. The copy event does not include the command or clipboard contents. See the <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV Privacy Policy</a>.",
           "<strong>Your advertising choices</strong>: You can manage Google ad personalization through <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Ads Settings</a>. Google's CMP collects applicable consent choices; ad availability and personalization depend on those choices and Google's serving rules. Limited ads may be served without consent where supported."
         ]
       },

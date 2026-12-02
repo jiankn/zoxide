@@ -30,6 +30,7 @@ function FooterColumn({ title, links, extra }: { title: string; links: FooterLin
 
 export default function Footer() {
   const t = useTranslations('footer');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
 
   // 动态年份范围：起始年-当前年，如果相同只显示起始年
@@ -70,7 +71,14 @@ export default function Footer() {
         { href: '/terms-of-service', label: t('termsOfService') },
         { href: '/contact', label: t('contact') },
       ],
-      extra: <GoogleConsentSettings />,
+      extra: (
+        <div className="space-y-2">
+          <GoogleConsentSettings />
+          <Link href="/privacy-policy/#adsterra-settings" className="block text-white/80 transition-colors hover:text-white">
+            {tCommon('adsterra.settings')}
+          </Link>
+        </div>
+      ),
     },
   ];
 

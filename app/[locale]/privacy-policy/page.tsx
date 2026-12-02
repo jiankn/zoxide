@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { generateMultilingualMetadata } from '@/lib/seo/metadata';
 import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
+import AdsterraPreferences from '@/components/Adsterra/AdsterraPreferences';
 
 type LegalSection = {
   title: string;
@@ -28,6 +29,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('privacyPolicy');
+  const tCommon = await getTranslations('common');
   const sections = t.raw('sections') as LegalSectionMap;
   const sectionEntries = Object.entries(sections);
 
@@ -59,6 +61,10 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
               )}
             </div>
           ))}
+        </section>
+        <section id="adsterra-settings" className="scroll-mt-24 space-y-3 rounded-md border border-rule p-4">
+          <h2 className="text-xl font-bold text-ink">{tCommon('adsterra.settings')}</h2>
+          <AdsterraPreferences showStatus />
         </section>
       </main>
     </div>

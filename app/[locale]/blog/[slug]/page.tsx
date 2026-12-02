@@ -19,6 +19,7 @@ import { normalizeZoxideFacts, stripLeadingH1 } from '@/lib/markdown/normalize';
 import { getBlogContentOverride } from '@/data/blog-content-overrides';
 import { getEditorialGuide } from '@/data/zoxide-editorial-guides';
 import { getContentRedirect, localizePath } from '@/data/search-intents';
+import { adsterraHeading } from '@/lib/adsterra/placements';
 
 // command-not-found 是没初始化的问题，跟排名无关，不放模拟器入口
 const simulatorSlugs = ['zoxide-not-working', 'troubleshooting-zoxide-no-match-found'];
@@ -201,6 +202,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const blogMarkdownComponents = createMarkdownComponents({
     linkTarget: "_blank",
     locale,
+    adBeforeHeading: adsterraHeading(locale, `/blog/${slug}`),
   });
   // 规范化 markdown 内容：去除开头的 H1（ATX / Setext），避免与模板重复
   const normalizedContent = stripLeadingH1(normalizeZoxideFacts(content));

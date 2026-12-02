@@ -12,6 +12,7 @@ interface CodeBlockProps {
   showOutput?: boolean;
   output?: string[];
   copyLabel?: string;
+  trackCopy?: boolean;
 }
 
 // 文章里的代码块：和配置生成器同一套深色命令块，复制按钮常驻（触屏没有悬停）
@@ -24,6 +25,7 @@ export default function CodeBlock({
   showOutput = false,
   output = [],
   copyLabel = 'Copy',
+  trackCopy = false,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
@@ -36,6 +38,11 @@ export default function CodeBlock({
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error('Failed to copy:', err);
+      return;
+    }
+    if (trackCopy) {
+      const analytics = window as Window & { pvuv?: (command: 'event', name: string) => void };
+      analytics.pvuv?.('event', 'article_command_copy');
     }
   };
 

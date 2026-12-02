@@ -1,5 +1,6 @@
 import type { Components } from 'react-markdown';
 import CodeBlockWrapper from '@/components/CodeBlock/CodeBlockWrapper';
+import AdsterraBanner from '@/components/Adsterra/AdsterraBanner';
 import { getContentRedirect, localizePath } from '@/data/search-intents';
 
 interface MarkdownComponentOptions {
@@ -12,12 +13,13 @@ interface MarkdownComponentOptions {
    * Keep root-relative article links in the reader's current language.
    */
   locale?: string;
+  adBeforeHeading?: string;
 }
 
 export function createMarkdownComponents(
   options: MarkdownComponentOptions = {}
 ): Components {
-  const { linkTarget, locale } = options;
+  const { linkTarget, locale, adBeforeHeading } = options;
 
   const Code = ({
     inline,
@@ -29,7 +31,7 @@ export function createMarkdownComponents(
 
     if (!inline && match) {
       return (
-        <CodeBlockWrapper className={className || ''} language={match[1]}>
+        <CodeBlockWrapper className={className || ''} language={match[1]} trackCopy={Boolean(adBeforeHeading)}>
           {children}
         </CodeBlockWrapper>
       );
@@ -98,14 +100,20 @@ export function createMarkdownComponents(
         </h1>
       );
     },
-    h2({ children, ...props }) {
+    h2({ children, node, ...props }) {
+      const heading = node?.children[0];
+      const showBanner = adBeforeHeading && node?.children.length === 1
+        && heading?.type === 'text' && heading.value === adBeforeHeading;
       return (
-        <h2
-          className="font-serif font-bold text-2xl text-ink border-b border-rule pb-2 mt-10 mb-4"
-          {...props}
-        >
-          {children}
-        </h2>
+        <>
+          {showBanner && <AdsterraBanner />}
+          <h2
+            className="font-serif font-bold text-2xl text-ink border-b border-rule pb-2 mt-10 mb-4"
+            {...props}
+          >
+            {children}
+          </h2>
+        </>
       );
     },
     h3({ children, ...props }) {

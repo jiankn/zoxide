@@ -13,6 +13,7 @@ import GuideLinks from "@/components/GuideLinks/GuideLinks";
 import Breadcrumbs from "@/components/Breadcrumbs/Breadcrumbs";
 import { getContentRedirect, localizePath } from '@/data/search-intents';
 import { Link } from '@/i18n/routing';
+import { adsterraHeading } from '@/lib/adsterra/placements';
 
 const setupLinks: Record<string, string> = {
   'install-macos': '/?os=macos&shell=zsh#setup-builder',
@@ -110,7 +111,10 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
   // 获取翻译后的数据
   const title = translation?.title || tutorial.title;
   const content = getTutorialContentOverride(locale, slug) || translation?.content || tutorial.content;
-  const tutorialMarkdownComponents = createMarkdownComponents({ locale });
+  const tutorialMarkdownComponents = createMarkdownComponents({
+    locale,
+    adBeforeHeading: adsterraHeading(locale, `/tutorials/${slug}`),
+  });
   // 规范化 markdown 内容：去除开头的 H1（ATX / Setext），避免与模板重复
   const normalizedContent = stripLeadingH1(normalizeZoxideFacts(content));
   // 分类需要从翻译文件中获取，如果数据文件中的分类是中文，需要映射
