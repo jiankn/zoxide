@@ -25,14 +25,6 @@
     "savePreferences": "Save Preferences",
     "acceptAll": "Accept All",
     "rejectAll": "Reject Optional",
-    "adsterra": {
-      "settings": "Adsterra settings",
-      "description": "Allow Adsterra to show on-page overlays and interstitial ads across the site? Adsterra and its partners may use cookies and device information to deliver, personalize, and measure ads.",
-      "allow": "Allow Adsterra ads",
-      "decline": "Decline Adsterra ads",
-      "granted": "Adsterra ads are allowed.",
-      "denied": "Adsterra ads are disabled."
-    },
     "close": "Close",
     "github": "GitHub",
     "share": "Share",
@@ -915,17 +907,16 @@
       },
       "usage": {
         "title": "2. Information Use",
-        "content": "We use information to operate and secure zoxide.org, remember privacy choices, measure aggregate site usage according to consent settings, answer inquiries, diagnose technical problems, and meet legal obligations."
+        "content": "We use information to operate and secure zoxide.org, measure aggregate site usage according to consent settings, answer inquiries, diagnose technical problems, and meet legal obligations."
       },
       "cookies": {
         "title": "3. Cookies and Consent",
-          "content": "We save your Adsterra choice in this browser. You can allow or decline these ads and change your decision through Adsterra settings in the footer. Google Consent Mode keeps analytics and advertising storage denied for the Google tag."
+          "content": "This site does not load a third-party advertising script. Google Consent Mode keeps analytics and advertising storage denied for the Google tag."
       },
       "thirdParty": {
-        "title": "4. Analytics and Advertising",
+        "title": "4. Analytics",
         "content": [
             "<strong>Google Analytics</strong>: Google processes measurement data under its own <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a>.",
-          "<strong>Adsterra</strong>: With your separate permission, this site loads Adsterra Social Bar, which may show on-page overlays and interstitial ads on desktop and mobile. Adsterra and its ad partners may receive your IP address, browser and device information, page URL, and cookie identifiers to deliver, personalize, measure, and protect ads against fraud. We remember your choice in this browser for up to 180 days. You can change it anytime under Adsterra settings. See <a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterra’s Privacy Policy</a>.",
             "<strong>PVUV</strong>: Our site analytics measure page visits and, on selected English guides, successful copy actions. The copy event does not include the command or clipboard contents. See the <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV Privacy Policy</a>."
         ]
       },
@@ -954,7 +945,7 @@
   "termsOfService": {
     "title": "Terms of Service",
     "description": "zoxide.org terms of service outlining the conditions and rules for using this website.",
-    "lastUpdated": "Last Updated: July 16, 2026",
+    "lastUpdated": "Last Updated: December 3, 2026",
     "sections": {
       "accept": {
         "title": "1. Acceptance of Terms",
@@ -995,7 +986,7 @@
       },
       "ads": {
         "title": "9. Advertising",
-        "content": "This website may contain third-party advertisements. We are not responsible for the content or accuracy of these advertisements. Clicking on advertisements means you agree to comply with the advertiser's terms and conditions."
+        "content": "This website does not load third-party display advertising. Links to other sites remain covered by the external-links section above."
       },
       "changes": {
         "title": "10. Changes to Terms of Service",

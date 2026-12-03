@@ -3,7 +3,6 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Providers } from "../providers";
-import AdsterraSocialBar from '@/components/Adsterra/AdsterraSocialBar';
 import Navigation from "@/components/Navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics/GoogleAnalytics";
@@ -95,8 +94,6 @@ export default async function LocaleLayout({
           data-api="https://in.pvuv.ai"
           data-adguard="balanced"
         />
-        {/* AdSense site ownership verification. */}
-        <meta name="google-adsense-account" content="ca-pub-3562784107542460" />
         {/* Set consent defaults before the Google Analytics tag loads. */}
         <script
           id="google-consent-defaults"
@@ -133,7 +130,6 @@ export default async function LocaleLayout({
           <Providers>
             <Navigation />
             <main className="min-h-screen">{children}</main>
-            <AdsterraSocialBar />
             <Footer />
             <GoogleAnalytics />
           </Providers>

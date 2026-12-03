@@ -25,14 +25,6 @@
     "savePreferences": "保存偏好",
     "acceptAll": "接受全部",
     "rejectAll": "拒绝可选 Cookie",
-    "adsterra": {
-      "settings": "Adsterra 广告设置",
-      "description": "是否允许 Adsterra 在全站展示浮层和插屏广告？Adsterra 及其合作伙伴可能使用 Cookie 和设备信息来投放、个性化和衡量广告。",
-      "allow": "允许 Adsterra 广告",
-      "decline": "拒绝 Adsterra 广告",
-      "granted": "已允许 Adsterra 广告。",
-      "denied": "已关闭 Adsterra 广告。"
-    },
     "close": "关闭",
     "github": "GitHub",
     "share": "分享",
@@ -923,17 +915,16 @@
       },
       "usage": {
         "title": "2. 信息使用",
-        "content": "我们使用信息来运行和保护 zoxide.org、记住隐私选择、根据同意设置衡量汇总的网站使用情况、回复咨询、排查技术问题以及履行法律义务。"
+        "content": "我们使用信息来运行和保护 zoxide.org、根据同意设置衡量汇总的网站使用情况、回复咨询、排查技术问题以及履行法律义务。"
       },
       "cookies": {
         "title": "3. Cookie 与同意",
-          "content": "我们在此浏览器中保存您对 Adsterra 的选择。您可以允许或拒绝这些广告，并通过页脚的 Adsterra 广告设置更改决定。Google Consent Mode 会禁用 Google 标签的分析和广告存储。"
+          "content": "本站不加载第三方广告脚本。Google Consent Mode 会禁用 Google 标签的分析和广告存储。"
       },
       "thirdParty": {
-        "title": "4. 分析与广告",
+        "title": "4. 分析",
         "content": [
             "<strong>Google Analytics</strong>：Google 根据其自身的<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">隐私政策</a>处理衡量数据。",
-          "<strong>Adsterra</strong>：经您单独同意后，本站会加载 Adsterra Social Bar，可能在桌面和移动端显示站内浮层和插屏广告。Adsterra 及其广告合作伙伴可能接收您的 IP 地址、浏览器和设备信息、页面网址及 Cookie 标识符，用于投放、个性化和衡量广告及防止广告欺诈。此浏览器最多保存您的选择 180 天，您可随时在 Adsterra 广告设置中修改。请参阅 <a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterra 隐私政策</a>。",
             "<strong>PVUV</strong>：本站统计页面访问和部分英语教程的成功复制操作。复制事件不包含命令或剪贴板内容。请参阅 <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV 隐私政策</a>。"
         ]
       },
@@ -962,7 +953,7 @@
   "termsOfService": {
     "title": "服务条款",
     "description": "zoxide.org 服务条款，说明使用本网站的条件和规则。",
-    "lastUpdated": "最后更新：2026年7月16日",
+    "lastUpdated": "最后更新：2026年12月3日",
     "sections": {
       "accept": {
         "title": "1. 接受条款",
@@ -1003,7 +994,7 @@
       },
       "ads": {
         "title": "9. 广告",
-        "content": "本网站可能包含第三方广告。我们不对这些广告的内容或准确性负责。点击广告即表示您同意遵守广告商的条款和条件。"
+        "content": "本网站不加载第三方展示广告。指向其他网站的链接仍适用上文的外部链接条款。"
       },
       "changes": {
         "title": "10. 服务条款变更",

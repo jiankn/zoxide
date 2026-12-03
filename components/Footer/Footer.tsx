@@ -8,8 +8,7 @@ import { Github } from 'lucide-react';
 
 type FooterLink = { href: string; label: string };
 
-// 页脚一栏：标题、链接列表和可选的设置入口
-function FooterColumn({ title, links, extra }: { title: string; links: FooterLink[]; extra?: React.ReactNode }) {
+function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
       <h3 className="text-sm font-semibold text-white">{title}</h3>
@@ -21,7 +20,6 @@ function FooterColumn({ title, links, extra }: { title: string; links: FooterLin
             </Link>
           </li>
         ))}
-        {extra && <li>{extra}</li>}
       </ul>
     </div>
   );
@@ -29,7 +27,6 @@ function FooterColumn({ title, links, extra }: { title: string; links: FooterLin
 
 export default function Footer() {
   const t = useTranslations('footer');
-  const tCommon = useTranslations('common');
   const locale = useLocale();
 
   // 动态年份范围：起始年-当前年，如果相同只显示起始年
@@ -37,7 +34,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
   const yearRange = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
 
-  const columns: { title: string; links: FooterLink[]; extra?: React.ReactNode }[] = [
+  const columns: { title: string; links: FooterLink[] }[] = [
     {
       title: t('product'),
       links: [
@@ -70,11 +67,6 @@ export default function Footer() {
         { href: '/terms-of-service', label: t('termsOfService') },
         { href: '/contact', label: t('contact') },
       ],
-      extra: (
-        <Link href="/privacy-policy/#adsterra-settings" className="block text-white/80 transition-colors hover:text-white">
-          {tCommon('adsterra.settings')}
-        </Link>
-      ),
     },
   ];
 

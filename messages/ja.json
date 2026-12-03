@@ -25,14 +25,6 @@
     "savePreferences": "設定を保存",
     "acceptAll": "すべて同意",
     "rejectAll": "任意Cookieを拒否",
-    "adsterra": {
-      "settings": "Adsterra広告設定",
-      "description": "サイト全体でAdsterraのオーバーレイ広告やインタースティシャル広告の表示を許可しますか？Adsterraとそのパートナーは、広告の配信、パーソナライズ、測定にCookieや端末情報を使用することがあります。",
-      "allow": "Adsterra広告を許可",
-      "decline": "Adsterra広告を拒否",
-      "granted": "Adsterra広告を許可しました。",
-      "denied": "Adsterra広告を無効にしました。"
-    },
     "close": "閉じる",
     "github": "GitHub",
     "share": "共有",
@@ -918,17 +910,16 @@
       },
       "usage": {
         "title": "2. 情報の利用",
-        "content": "zoxide.orgの運営と保護、プライバシー設定の保存、同意設定に応じた利用状況の集計、お問い合わせへの対応、技術的問題の診断、法的義務への対応に情報を使用します。"
+        "content": "zoxide.orgの運営と保護、同意設定に応じた利用状況の集計、お問い合わせへの対応、技術的問題の診断、法的義務への対応に情報を使用します。"
       },
       "cookies": {
         "title": "3. Cookieと同意",
-          "content": "Adsterra広告を許可または拒否した設定は、このブラウザーに保存されます。フッターのAdsterra広告設定からいつでも変更できます。Google Consent Modeでは、Googleタグの分析用および広告用のデータ保存を無効にしています。"
+          "content": "当サイトは第三者の広告スクリプトを読み込みません。Google Consent Modeでは、Googleタグの分析用および広告用のデータ保存を無効にしています。"
       },
       "thirdParty": {
-        "title": "4. アクセス解析と広告",
+        "title": "4. アクセス解析",
         "content": [
             "<strong>Google Analytics</strong>：Googleは独自の<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">プライバシーポリシー</a>に基づいて測定データを処理します。",
-          "<strong>Adsterra</strong>：個別に同意した場合、当サイトはAdsterra Social Barを読み込みます。パソコンやモバイル端末にオーバーレイ広告やインタースティシャル広告が表示されることがあります。Adsterraと広告パートナーは、広告の配信、パーソナライズ、測定および不正防止のため、IPアドレス、ブラウザーや端末の情報、ページのURL、Cookie識別子を受け取ることがあります。選択はこのブラウザーに最長180日間保存され、Adsterra広告設定からいつでも変更できます。<a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterraのプライバシーポリシー</a>をご覧ください。",
             "<strong>PVUV</strong>：ページの閲覧と、一部の英語ガイドでのコピー操作の成功を計測します。コピーイベントにはコマンドやクリップボードの内容は含まれません。<a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUVのプライバシーポリシー</a>をご覧ください。"
         ]
       },
@@ -957,7 +948,7 @@
   "termsOfService": {
     "title": "利用規約",
     "description": "zoxide.orgの利用規約。当ウェブサイトの利用条件とルールについて説明しています。",
-    "lastUpdated": "最終更新日：2026年7月16日",
+    "lastUpdated": "最終更新日：2026年12月3日",
     "sections": {
       "accept": {
         "title": "1. 規約への同意",
@@ -998,7 +989,7 @@
       },
       "ads": {
         "title": "9. 広告",
-        "content": "当サイトには、第三者の広告が含まれている場合があります。これらの広告のコンテンツまたは正確性について、当社は責任を負いません。広告をクリックすることは、広告主の利用規約に同意することを意味します。"
+        "content": "当サイトは第三者のディスプレイ広告を読み込みません。他サイトへのリンクは、上記の外部リンク条項が適用されます。"
       },
       "changes": {
         "title": "10. 利用規約の変更",
