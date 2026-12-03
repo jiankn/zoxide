@@ -95,9 +95,9 @@ export default async function LocaleLayout({
           data-api="https://in.pvuv.ai"
           data-adguard="balanced"
         />
-        {/* AdSense 账户归属验证，与 ads.txt 及广告脚本的发布商 ID 保持一致 */}
+        {/* AdSense site ownership verification. */}
         <meta name="google-adsense-account" content="ca-pub-3562784107542460" />
-        {/* Run before either Google tag, including the asynchronous AdSense tag. */}
+        {/* Set consent defaults before the Google Analytics tag loads. */}
         <script
           id="google-consent-defaults"
           dangerouslySetInnerHTML={{
@@ -108,18 +108,10 @@ export default async function LocaleLayout({
                 analytics_storage: 'denied',
                 ad_storage: 'denied',
                 ad_user_data: 'denied',
-                ad_personalization: 'denied',
-                wait_for_update: 500
+                ad_personalization: 'denied'
               });
             `,
           }}
-        />
-        {/* AdSense 站点审核要求在初始 HTML 的 head 中直接看到该脚本，不能用 next/script 延迟注入 */}
-        <script
-          async
-          id="google-adsense"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3562784107542460"
-          crossOrigin="anonymous"
         />
         {/* 结构化数据 - Organization */}
         <script

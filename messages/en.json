@@ -25,7 +25,6 @@
     "savePreferences": "Save Preferences",
     "acceptAll": "Accept All",
     "rejectAll": "Reject Optional",
-    "cookieSettings": "Cookie Settings",
     "adsterra": {
       "settings": "Adsterra settings",
       "description": "Allow Adsterra to show on-page overlays and interstitial ads across the site? Adsterra and its partners may use cookies and device information to deliver, personalize, and measure ads.",
@@ -910,7 +909,7 @@
         "title": "1. Information We Collect",
         "content": [
           "<strong>Basic server and security data</strong>: Our hosting and security providers may process IP address, request time, requested URL, user agent, and diagnostic data to deliver and protect the website.",
-          "<strong>Analytics data</strong>: Google Analytics uses Google Consent Mode. Analytics cookies are denied by default and are enabled only when a consent signal permits them. Without consent, Google may receive cookieless measurement pings. Measurement may include device, browser, approximate location, page-view, referral, and interaction data.",
+            "<strong>Analytics data</strong>: Google Analytics uses Google Consent Mode with analytics storage denied. Google may receive cookieless measurement pings that include device, browser, approximate location, page-view, referral, and interaction data.",
           "<strong>Information you send us</strong>: If you contact us, we process the information included in your message so we can respond."
         ]
       },
@@ -920,21 +919,19 @@
       },
       "cookies": {
         "title": "3. Cookies and Consent",
-        "content": "Google's consent management platform (CMP) manages applicable consent messages and stores your choices. Analytics and advertising storage are denied by default; Google updates consent signals based on your choices. Where a message is displayed, you can consent, decline, or manage options. The footer Cookie Settings control is available once the Google privacy API loads and reopens the applicable European regulations message. If no consent update is received, storage remains denied. Google tags may send cookieless measurement pings while consent is denied."
+          "content": "We save your Adsterra choice in this browser. You can allow or decline these ads and change your decision through Adsterra settings in the footer. Google Consent Mode keeps analytics and advertising storage denied for the Google tag."
       },
       "thirdParty": {
         "title": "4. Analytics and Advertising",
         "content": [
-          "<strong>Google Analytics</strong>: We use Consent Mode to adjust measurement and cookie use to consent signals. Cookieless pings may be sent without consent. Google processes data under its own <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a>.",
-          "<strong>Google AdSense</strong>: Google and its partners may use cookies or similar technologies to serve, limit, personalize, and measure ads, subject to applicable consent choices. Personalized ads may be based on prior visits to this or other websites.",
+            "<strong>Google Analytics</strong>: Google processes measurement data under its own <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a>.",
           "<strong>Adsterra</strong>: With your separate permission, this site loads Adsterra Social Bar, which may show on-page overlays and interstitial ads on desktop and mobile. Adsterra and its ad partners may receive your IP address, browser and device information, page URL, and cookie identifiers to deliver, personalize, measure, and protect ads against fraud. We remember your choice in this browser for up to 180 days. You can change it anytime under Adsterra settings. See <a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterra’s Privacy Policy</a>.",
-          "<strong>PVUV</strong>: Our site analytics measure page visits and, on selected English guides, successful copy actions. The copy event does not include the command or clipboard contents. See the <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV Privacy Policy</a>.",
-          "<strong>Your advertising choices</strong>: You can manage Google ad personalization through <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Ads Settings</a>. Google's CMP collects applicable consent choices; ad availability and personalization depend on those choices and Google's serving rules. Limited ads may be served without consent where supported."
+            "<strong>PVUV</strong>: Our site analytics measure page visits and, on selected English guides, successful copy actions. The copy event does not include the command or clipboard contents. See the <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV Privacy Policy</a>."
         ]
       },
       "choices": {
         "title": "5. Your Choices and Rights",
-        "content": "Where the Google consent message applies, you may withdraw or change your decision using Cookie Settings in the footer after the Google privacy API loads. Depending on your location, you may also have rights to access, correct, delete, restrict, or object to processing of personal data. Contact us to make a request."
+          "content": "Depending on your location, you may have rights to access, correct, delete, restrict, or object to processing of personal data. Contact us to make a request."
       },
       "retention": {
         "title": "6. Data Retention and Security",

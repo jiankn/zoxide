@@ -4,12 +4,11 @@ import { Link } from '@/i18n/routing';
 import { useLocale, useTranslations } from 'next-intl';
 import { getPrimaryPaths } from '@/data/search-intents';
 import Logo from '@/components/Logo/Logo';
-import GoogleConsentSettings from '@/components/GoogleConsentSettings/GoogleConsentSettings';
 import { Github } from 'lucide-react';
 
 type FooterLink = { href: string; label: string };
 
-// 页脚一栏：标题 + 链接列表；extra 用于放 Cookie 设置这类按钮
+// 页脚一栏：标题、链接列表和可选的设置入口
 function FooterColumn({ title, links, extra }: { title: string; links: FooterLink[]; extra?: React.ReactNode }) {
   return (
     <div>
@@ -72,12 +71,9 @@ export default function Footer() {
         { href: '/contact', label: t('contact') },
       ],
       extra: (
-        <div className="space-y-2">
-          <GoogleConsentSettings />
-          <Link href="/privacy-policy/#adsterra-settings" className="block text-white/80 transition-colors hover:text-white">
-            {tCommon('adsterra.settings')}
-          </Link>
-        </div>
+        <Link href="/privacy-policy/#adsterra-settings" className="block text-white/80 transition-colors hover:text-white">
+          {tCommon('adsterra.settings')}
+        </Link>
       ),
     },
   ];

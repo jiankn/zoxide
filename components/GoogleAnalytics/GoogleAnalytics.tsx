@@ -5,7 +5,7 @@ import Script from 'next/script';
 const GA_MEASUREMENT_ID = 'G-417HF3TV3L';
 
 export default function GoogleAnalytics() {
-  // Defaults are set in the document head; Google CMP owns consent updates.
+  // The consent settings in the document head keep storage denied.
   return (
     <>
       <Script

@@ -25,7 +25,6 @@
     "savePreferences": "設定を保存",
     "acceptAll": "すべて同意",
     "rejectAll": "任意Cookieを拒否",
-    "cookieSettings": "Cookie設定",
     "adsterra": {
       "settings": "Adsterra広告設定",
       "description": "サイト全体でAdsterraのオーバーレイ広告やインタースティシャル広告の表示を許可しますか？Adsterraとそのパートナーは、広告の配信、パーソナライズ、測定にCookieや端末情報を使用することがあります。",
@@ -913,7 +912,7 @@
         "title": "1. 収集する情報",
         "content": [
           "<strong>基本的なサーバーおよびセキュリティデータ</strong>：ホスティングやセキュリティの提供者が、サイトの配信と保護のためにIPアドレス、リクエスト日時、URL、User-Agent、診断データを処理する場合があります。",
-          "<strong>分析データ</strong>：Google AnalyticsはGoogle Consent Modeを使用します。分析Cookieは初期状態で拒否され、同意シグナルが許可した場合に有効になります。同意がない場合も、Cookieを使用しない測定リクエストがGoogleに送信されることがあります。測定には端末、ブラウザ、おおよその地域、ページ閲覧、参照元、操作データが含まれる場合があります。",
+            "<strong>分析データ</strong>：Google Analyticsでは、Google Consent Modeで分析用のデータ保存を無効にしています。Googleには、Cookieを使用しない測定リクエストが送信される場合があります。測定には端末、ブラウザ、おおよその地域、ページ閲覧、参照元、操作データが含まれる場合があります。",
           "<strong>お問い合わせで提供される情報</strong>：お問い合わせを受けた場合、返信のためにメッセージ内の情報を処理します。"
         ]
       },
@@ -923,21 +922,19 @@
       },
       "cookies": {
         "title": "3. Cookieと同意",
-        "content": "Googleの同意管理プラットフォーム（CMP）が適用される同意メッセージと選択内容の保存を管理します。分析と広告のストレージは初期状態で拒否され、Googleが選択に応じて同意シグナルを更新します。メッセージでは同意、拒否、オプションの管理を選べます。GoogleのプライバシーAPIが読み込まれると、フッターの「Cookie設定」から適用される欧州規制メッセージを再表示できます。同意の更新がない場合、ストレージは拒否されたままです。その間もCookieを使用しない測定リクエストが送信される場合があります。"
+          "content": "Adsterra広告を許可または拒否した設定は、このブラウザーに保存されます。フッターのAdsterra広告設定からいつでも変更できます。Google Consent Modeでは、Googleタグの分析用および広告用のデータ保存を無効にしています。"
       },
       "thirdParty": {
         "title": "4. アクセス解析と広告",
         "content": [
-          "<strong>Google Analytics</strong>：Consent Modeで同意シグナルに応じて測定とCookie使用を調整します。同意がなくてもCookieを使用しないリクエストが送信される場合があります。Googleは独自の<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">プライバシーポリシー</a>に基づいてデータを処理します。",
-          "<strong>Google AdSense</strong>：Googleとパートナーは、適用される同意の選択に応じて、広告の配信、制限、パーソナライズ、測定にCookie等を使用する場合があります。パーソナライズ広告は当サイトや他サイトへの過去の訪問に基づく場合があります。",
+            "<strong>Google Analytics</strong>：Googleは独自の<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">プライバシーポリシー</a>に基づいて測定データを処理します。",
           "<strong>Adsterra</strong>：個別に同意した場合、当サイトはAdsterra Social Barを読み込みます。パソコンやモバイル端末にオーバーレイ広告やインタースティシャル広告が表示されることがあります。Adsterraと広告パートナーは、広告の配信、パーソナライズ、測定および不正防止のため、IPアドレス、ブラウザーや端末の情報、ページのURL、Cookie識別子を受け取ることがあります。選択はこのブラウザーに最長180日間保存され、Adsterra広告設定からいつでも変更できます。<a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterraのプライバシーポリシー</a>をご覧ください。",
-          "<strong>PVUV</strong>：ページの閲覧と、一部の英語ガイドでのコピー操作の成功を計測します。コピーイベントにはコマンドやクリップボードの内容は含まれません。<a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUVのプライバシーポリシー</a>をご覧ください。",
-          "<strong>広告の選択</strong>：<a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Google広告設定</a>でパーソナライズを管理できます。Google CMPが適用される同意を取得し、広告配信はその選択とGoogleの配信ルールに従います。対応する場合、同意なしで制限付き広告が表示されることがあります。"
+            "<strong>PVUV</strong>：ページの閲覧と、一部の英語ガイドでのコピー操作の成功を計測します。コピーイベントにはコマンドやクリップボードの内容は含まれません。<a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUVのプライバシーポリシー</a>をご覧ください。"
         ]
       },
       "choices": {
         "title": "5. 選択肢と権利",
-        "content": "Googleの同意メッセージが適用される場合、プライバシーAPIの読み込み後にフッターの「Cookie設定」から同意を撤回または変更できます。地域によっては、個人データへのアクセス、訂正、削除、処理制限、異議申立ての権利が認められる場合があります。お問い合わせからご請求ください。"
+          "content": "地域によっては、個人データへのアクセス、訂正、削除、処理制限、異議申立ての権利が認められる場合があります。お問い合わせからご請求ください。"
       },
       "retention": {
         "title": "6. 保存期間とセキュリティ",

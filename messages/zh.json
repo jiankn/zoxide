@@ -25,7 +25,6 @@
     "savePreferences": "保存偏好",
     "acceptAll": "接受全部",
     "rejectAll": "拒绝可选 Cookie",
-    "cookieSettings": "Cookie 设置",
     "adsterra": {
       "settings": "Adsterra 广告设置",
       "description": "是否允许 Adsterra 在全站展示浮层和插屏广告？Adsterra 及其合作伙伴可能使用 Cookie 和设备信息来投放、个性化和衡量广告。",
@@ -918,7 +917,7 @@
         "title": "1. 我们收集的信息",
         "content": [
           "<strong>基础服务器与安全数据</strong>：托管和安全服务商可能会处理 IP 地址、请求时间、请求 URL、User-Agent 和诊断数据，以提供并保护网站。",
-          "<strong>分析数据</strong>：Google Analytics 使用 Google Consent Mode。分析 Cookie 默认被拒绝，仅在同意信号允许时启用。未取得同意时，Google 可能收到不使用 Cookie 的衡量请求。衡量数据可能包括设备、浏览器、大致位置、页面访问、来源和互动数据。",
+            "<strong>分析数据</strong>：Google Analytics 通过 Google Consent Mode 禁用分析存储。Google 可能收到不使用 Cookie 的衡量请求，其中可能包含设备、浏览器、大致位置、页面访问、来源和互动数据。",
           "<strong>您主动提供的信息</strong>：如果您联系我们，我们会处理消息中包含的信息，以便回复。"
         ]
       },
@@ -928,21 +927,19 @@
       },
       "cookies": {
         "title": "3. Cookie 与同意",
-        "content": "我们通过 Google 同意管理平台（CMP）展示适用的意见征求消息并保存您的选择。分析和广告存储默认被拒绝，Google 根据您的选择更新同意信号。消息展示时，您可以同意、拒绝或管理选项。Google 隐私接口加载后，页脚会提供“Cookie 设置”，用于重新打开适用的欧洲法规消息。未收到同意更新时，存储保持被拒绝状态；此时 Google 标签仍可能发送不使用 Cookie 的衡量请求。"
+          "content": "我们在此浏览器中保存您对 Adsterra 的选择。您可以允许或拒绝这些广告，并通过页脚的 Adsterra 广告设置更改决定。Google Consent Mode 会禁用 Google 标签的分析和广告存储。"
       },
       "thirdParty": {
         "title": "4. 分析与广告",
         "content": [
-          "<strong>Google Analytics</strong>：我们使用 Consent Mode，根据信号调整衡量与 Cookie 使用。未取得同意时可能发送不使用 Cookie 的请求。Google 会根据其自身的<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">隐私政策</a>处理数据。",
-          "<strong>Google AdSense</strong>：Google 及其合作伙伴可能根据适用的同意选择，使用 Cookie 或类似技术投放、限制、个性化和衡量广告。个性化广告可能依据您此前访问本网站或其他网站的情况。",
+            "<strong>Google Analytics</strong>：Google 根据其自身的<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">隐私政策</a>处理衡量数据。",
           "<strong>Adsterra</strong>：经您单独同意后，本站会加载 Adsterra Social Bar，可能在桌面和移动端显示站内浮层和插屏广告。Adsterra 及其广告合作伙伴可能接收您的 IP 地址、浏览器和设备信息、页面网址及 Cookie 标识符，用于投放、个性化和衡量广告及防止广告欺诈。此浏览器最多保存您的选择 180 天，您可随时在 Adsterra 广告设置中修改。请参阅 <a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterra 隐私政策</a>。",
-          "<strong>PVUV</strong>：本站统计页面访问和部分英语教程的成功复制操作。复制事件不包含命令或剪贴板内容。请参阅 <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV 隐私政策</a>。",
-          "<strong>广告选择</strong>：您可以通过 <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Google 广告设置</a>管理广告个性化。Google CMP 收集适用的同意选择；广告展示和个性化取决于您的选择及 Google 的投放规则。在支持的情况下，未取得同意也可能展示受限广告。"
+            "<strong>PVUV</strong>：本站统计页面访问和部分英语教程的成功复制操作。复制事件不包含命令或剪贴板内容。请参阅 <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV 隐私政策</a>。"
         ]
       },
       "choices": {
         "title": "5. 您的选择与权利",
-        "content": "在适用 Google 意见征求消息的地区，Google 隐私接口加载后，您可以通过页脚“Cookie 设置”撤回或更改决定。根据您所在地区，您还可能享有访问、更正、删除、限制处理或反对处理个人数据的权利。您可以联系我们提出请求。"
+          "content": "根据您所在地区，您可能享有访问、更正、删除、限制处理或反对处理个人数据的权利。您可以联系我们提出请求。"
       },
       "retention": {
         "title": "6. 数据保留与安全",
