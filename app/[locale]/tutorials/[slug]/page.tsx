@@ -11,6 +11,7 @@ import { normalizeZoxideFacts, stripLeadingH1 } from '@/lib/markdown/normalize';
 import { getTutorialContentOverride } from "@/data/tutorial-content-overrides";
 import GuideLinks from "@/components/GuideLinks/GuideLinks";
 import Breadcrumbs from "@/components/Breadcrumbs/Breadcrumbs";
+import KitCallout from "@/components/Kit/KitCallout";
 import { getContentRedirect, localizePath } from '@/data/search-intents';
 import { Link } from '@/i18n/routing';
 
@@ -189,6 +190,9 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
           </article>
 
           <GuideLinks locale={locale} currentPath={`/tutorials/${slug}`} />
+
+          {slug === 'fzf-integration' && <KitCallout locale={locale} context="fzf" />}
+          {slug === 'install-macos' && <KitCallout locale={locale} context="macos" />}
 
           {verificationNote && (
             <aside className="mx-auto max-w-3xl rounded-lg border border-blue-100 bg-blue-50 p-4 text-sm text-gray-700">

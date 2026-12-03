@@ -1,5 +1,6 @@
 import DiagnosticJourney from '@/components/TaskGuides/DiagnosticJourney';
 import SimulatorCallout from '@/components/RankingSimulator/SimulatorCallout';
+import KitCallout from '@/components/Kit/KitCallout';
 
 import { notFound, permanentRedirect } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -348,6 +349,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </article>
 
             <GuideLinks locale={locale} currentPath={`/blog/${slug}`} />
+
+            {slug === 'zoxide-commands' && <KitCallout locale={locale} context="commands" />}
 
             {verificationNote && (
               <aside className="mx-auto max-w-3xl rounded-lg border border-blue-100 bg-blue-50 p-4 text-sm text-gray-700">

@@ -1,5 +1,6 @@
 import SetupBuilder from '@/components/SetupBuilder/SetupBuilder';
 import TestMatrix from '@/components/SetupBuilder/TestMatrix';
+import KitCallout from '@/components/Kit/KitCallout';
 import { Link } from '@/i18n/routing';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { generateMultilingualMetadata } from '@/lib/seo/metadata';
@@ -188,6 +189,8 @@ zoxide query --list`}</code></pre>
               ))}
             </div>
           </section>
+
+          <KitCallout locale={locale} context="home" />
 
         </div>
       </div>

@@ -202,6 +202,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  return [...staticPages, ...blogPages, ...tutorialPages, ...comparisonPages];
+  const kitPages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/kit/`,
+      lastModified: '2026-12-03',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+  ];
+
+  return [...staticPages, ...kitPages, ...blogPages, ...tutorialPages, ...comparisonPages];
 }
 
