@@ -196,6 +196,7 @@ export const KIT_FAQS = [
     a: 'No. Because this is an instant digital download containing plain-text configs and scripts, all sales are final. Inspect the full file list, tested environments, and both free sample modules above before buying. If a script breaks on one of the listed tested environments, send your verify-kit output via the Contact page and I will fix it.',
   },
   {
+    id: 'kit-download-help',
     q: 'How do I download the file and get v1.x updates?',
     a: 'Right after Stripe checkout, you are redirected to a verified download page on zoxide.org with the zip file and SHA-256 checksum. Bookmark that link to re-download anytime, or reply to your Stripe receipt email if you ever need a fresh link or a v1.x update.',
   },

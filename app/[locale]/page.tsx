@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { generateMultilingualMetadata } from '@/lib/seo/metadata';
 import { getHomeGuide } from '@/data/home-guide';
 import { getPrimaryPaths } from '@/data/search-intents';
+import cobalt from './cobalt.module.css';
 
 const contextualLinkCopy = {
   en: {
@@ -65,30 +66,33 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   ];
 
   const home = await getTranslations('home');
+  const useCobalt = locale === 'en';
 
   return (
-    <div className="flex flex-col">
+    <div className={useCobalt ? cobalt.home : 'flex flex-col'}>
       {/* 首屏：标题 + 配置生成器。生成器在服务端先渲染默认组合（macOS + zsh）的完整命令 */}
-      <section id="setup-builder" className="scroll-mt-20 border-b border-rule bg-[var(--background)]">
-        <div className="container mx-auto max-w-7xl px-4 pb-12 pt-8 md:px-7 md:pt-10">
-          <div className="grid gap-x-9 gap-y-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-            <h1 className="max-w-[20ch] text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink md:text-[44px]">
-              {home('title')}
-            </h1>
-            <p className="text-[15px] leading-6 text-ink-soft">
-              {home('description')}
+      <section id="setup-builder" className={useCobalt ? `scroll-mt-20 ${cobalt.hero}` : 'scroll-mt-20 border-b border-rule bg-[var(--background)]'}>
+        <div className={useCobalt ? cobalt.frame : 'container mx-auto max-w-7xl px-4 pb-12 pt-8 md:px-7 md:pt-10'}>
+          <div className={useCobalt ? cobalt.homeIntro : 'contents'}>
+            <div className={useCobalt ? 'contents' : 'grid gap-x-9 gap-y-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start'}>
+              <h1 className={useCobalt ? cobalt.display : 'max-w-[20ch] text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink md:text-[44px]'}>
+                {home('title')}
+              </h1>
+              <p className={useCobalt ? cobalt.lede : 'text-[15px] leading-6 text-ink-soft'}>
+                {home('description')}
+              </p>
+            </div>
+            <p className={useCobalt ? cobalt.guideNote : 'mb-6 mt-4 max-w-[60ch] text-lg leading-7 text-ink'}>
+              {t('Choose your system and shell to check whether zoxide learns a new folder.', '选择系统和 Shell，验证 zoxide 能否记住一个新目录。', 'OS とシェルを選び、新しいディレクトリが記録されるか確認します。')}{' '}
+              <Link href="/about" className="text-sm underline">{t('Independent guide by Jacky Jian', 'Jacky Jian 编写的独立指南', 'Jacky Jian による独立ガイド')}</Link>
             </p>
           </div>
-          <p className="mb-6 mt-4 max-w-[60ch] text-lg leading-7 text-ink">
-            {t('Choose your system and shell to check whether zoxide learns a new folder.', '选择系统和 Shell，验证 zoxide 能否记住一个新目录。', 'OS とシェルを選び、新しいディレクトリが記録されるか確認します。')}{' '}
-            <Link href="/about" className="text-sm underline">{t('Independent guide by Jacky Jian', 'Jacky Jian 编写的独立指南', 'Jacky Jian による独立ガイド')}</Link>
-          </p>
           <SetupBuilder locale={locale} />
         </div>
       </section>
 
       {/* 主内容区域 */}
-      <div className="container mx-auto max-w-6xl px-5 pb-16 pt-8">
+      <div className={useCobalt ? `${cobalt.frame} pb-16 pt-8` : 'container mx-auto max-w-6xl px-5 pb-16 pt-8'}>
         <div className="space-y-16">
           <section id="tested-findings" className="scroll-mt-24 border-t border-gray-200 pt-10">
             <h2 className="font-serif text-3xl font-bold">{t('What our tests can help you catch', '实测能帮你发现什么', '実測から分かった落とし穴')}</h2>

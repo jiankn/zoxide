@@ -15,6 +15,7 @@ import {
   KIT_BUNDLE_FILES,
   KIT_BUNDLE_SHA256,
 } from '@/lib/kit/bundle-data.generated';
+import cobalt from '../cobalt.module.css';
 
 interface KitPageProps {
   params: Promise<{ locale: string }>;
@@ -45,9 +46,10 @@ export default async function KitPage({ params }: KitPageProps) {
 
   const checkoutUrl = KIT_CONFIG.stripePaymentLink;
   const hasCheckoutUrl = Boolean(checkoutUrl);
+  const useCobalt = locale === 'en';
 
   return (
-    <div className="bg-[var(--background)] pb-20">
+    <div className={useCobalt ? `${cobalt.kit} pb-20` : 'bg-[var(--background)] pb-20'}>
       {locale !== 'en' && (
         <div className="border-b border-rule bg-paper">
           <div className="container mx-auto max-w-5xl px-5 py-3 text-sm text-ink-soft">
@@ -59,84 +61,127 @@ export default async function KitPage({ params }: KitPageProps) {
       )}
 
       {/* Hero */}
-      <section className="border-b border-rule bg-paper">
-        <div className="container mx-auto max-w-5xl px-5 py-12 md:py-16">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-semibold">
-            <span className="rounded border border-[var(--line-zsh)] px-2.5 py-1 text-[var(--line-zsh)]">
-              zsh
-            </span>
-            <span className="rounded border border-[var(--line-bash)] px-2.5 py-1 text-[var(--line-bash)]">
-              bash
-            </span>
-            <span className="rounded border border-[var(--line-powershell)] px-2.5 py-1 text-[var(--line-powershell)]">
-              PowerShell 7
-            </span>
-            <span className="text-ink-soft">
-              · v{KIT_CONFIG.version} · {KIT_BUNDLE_FILE_COUNT} plain-text files ({formatBytes(KIT_BUNDLE_BYTES)} zip)
-            </span>
+      <section className={useCobalt ? cobalt.hero : 'border-b border-rule bg-paper'}>
+        <div className={useCobalt ? cobalt.frame : 'container mx-auto max-w-5xl px-5 py-12 md:py-16'}>
+          <div className={useCobalt ? cobalt.kitIntro : 'contents'}>
+            <div className={useCobalt ? cobalt.kitBadges : 'flex flex-wrap items-center gap-2 font-mono text-xs font-semibold'}>
+              <span className="rounded border border-[var(--line-zsh)] px-2.5 py-1 text-[var(--line-zsh)]">
+                zsh
+              </span>
+              <span className="rounded border border-[var(--line-bash)] px-2.5 py-1 text-[var(--line-bash)]">
+                bash
+              </span>
+              <span className="rounded border border-[var(--line-powershell)] px-2.5 py-1 text-[var(--line-powershell)]">
+                PowerShell 7
+              </span>
+              <span className="text-ink-soft">
+                · v{KIT_CONFIG.version} · {KIT_BUNDLE_FILE_COUNT} plain-text files ({formatBytes(KIT_BUNDLE_BYTES)} zip)
+              </span>
+            </div>
+
+            <h1 className={useCobalt ? cobalt.display : 'mt-5 max-w-[24ch] text-3xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl'}>
+              {KIT_CONFIG.name}
+            </h1>
+
+            <p className={useCobalt ? cobalt.lede : 'mt-4 max-w-2xl text-lg leading-8 text-ink-soft'}>
+              Modular, non-destructive shell configs for{' '}
+              <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">zoxide</code>,{' '}
+              <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">fzf</code>,{' '}
+              <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">eza</code>,{' '}
+              <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">bat</code>, and{' '}
+              <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">fd</code> —
+              with timestamped profile backups, one-command rollback, and isolated verification scripts.
+            </p>
+
+            <p className={useCobalt ? cobalt.guideNote : 'mt-3 text-sm text-ink-soft'}>
+              Independent project by{' '}
+              <Link href="/about" className="font-semibold text-ink underline">
+                Jacky Jian (zoxide.org)
+              </Link>
+              . Not affiliated with{' '}
+              <a
+                href={KIT_CONFIG.githubUpstreamUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                ajeetdsouza/zoxide
+              </a>
+              . All upstream CLI tools remain free and open source.
+            </p>
           </div>
 
-          <h1 className="mt-5 max-w-[24ch] text-3xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl">
-            {KIT_CONFIG.name}
-          </h1>
-
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
-            Modular, non-destructive shell configs for{' '}
-            <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">zoxide</code>,{' '}
-            <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">fzf</code>,{' '}
-            <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">eza</code>,{' '}
-            <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">bat</code>, and{' '}
-            <code className="rounded bg-[var(--background)] px-1.5 py-0.5 font-mono text-sm text-ink">fd</code> —
-            with timestamped profile backups, one-command rollback, and isolated verification scripts.
-          </p>
-
-          <p className="mt-3 text-sm text-ink-soft">
-            Independent project by{' '}
-            <Link href="/about" className="font-semibold text-ink underline">
-              Jacky Jian (zoxide.org)
-            </Link>
-            . Not affiliated with{' '}
-            <a
-              href={KIT_CONFIG.githubUpstreamUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              ajeetdsouza/zoxide
-            </a>
-            . All upstream CLI tools remain free and open source.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            {hasCheckoutUrl ? (
+          <div className={useCobalt ? cobalt.kitSpotlight : 'contents'}>
+            <div className={useCobalt ? cobalt.kitBuy : 'mt-8 flex flex-wrap items-center gap-4'}>
+              {hasCheckoutUrl ? (
+                <a
+                  href={checkoutUrl}
+                  className="inline-flex items-center justify-center rounded-md bg-ink px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-800"
+                >
+                  Buy v{KIT_CONFIG.version} with Stripe — ${KIT_CONFIG.priceUsd}
+                </a>
+              ) : (
+                <a
+                  href="#checkout"
+                  className="inline-flex items-center justify-center rounded-md bg-ink px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-800"
+                >
+                  v{KIT_CONFIG.version} — ${KIT_CONFIG.priceUsd} one-time
+                </a>
+              )}
               <a
-                href={checkoutUrl}
-                className="inline-flex items-center justify-center rounded-md bg-ink px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-800"
+                href="#free-samples"
+                className="inline-flex items-center justify-center rounded-md border border-rule bg-[var(--background)] px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
               >
-                Buy v{KIT_CONFIG.version} with Stripe — ${KIT_CONFIG.priceUsd}
+                Inspect free sample configs ↓
               </a>
-            ) : (
-              <a
-                href="#checkout"
-                className="inline-flex items-center justify-center rounded-md bg-ink px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-800"
-              >
-                v{KIT_CONFIG.version} — ${KIT_CONFIG.priceUsd} one-time
-              </a>
+              <span className={useCobalt ? cobalt.kitPrice : 'font-mono text-xs text-ink-soft'}>
+                Launch price <strong className={useCobalt ? undefined : 'font-normal'}>${KIT_CONFIG.priceUsd}</strong> (regular ${KIT_CONFIG.standardPriceUsd}) · One-time payment · Instant ZIP download
+              </span>
+              {useCobalt && (
+                <span data-nosnippet="" className={cobalt.purchaseHelp}>
+                  <a href="#kit-download-help">Already purchased?</a>
+                </span>
+              )}
+            </div>
+            {useCobalt && (
+              <div data-nosnippet="" className={cobalt.kitPreview}>
+                <figure className={cobalt.previewFrame}>
+                  <figcaption className={cobalt.previewCaption}>
+                    <span>Directory preview with <code>zi</code></span>
+                    <span>Illustrative session</span>
+                  </figcaption>
+                  <div className={cobalt.terminal}>
+                    <div className={cobalt.terminalHeader}>
+                      <span className={cobalt.terminalLights} aria-hidden="true"><i /><i /><i /></span>
+                      <span>zsh · ~/work</span>
+                    </div>
+                    <div className={cobalt.terminalBody}>
+                      <code>~/work <span className={cobalt.terminalAccent}>$</span> zi</code>
+                      <div className={cobalt.terminalPanes}>
+                        <div>
+                          <span>Filter</span>
+                          <code>› api</code>
+                          <code className={cobalt.terminalSelected}>› api-gateway</code>
+                          <code>  api-client</code>
+                        </div>
+                        <div>
+                          <span>Directory tree</span>
+                          <code>api-gateway/</code>
+                          <code>├─ src/</code>
+                          <code>└─ README.md</code>
+                        </div>
+                      </div>
+                      <code className={cobalt.terminalAccent}>↳ ~/work/api-gateway</code>
+                    </div>
+                  </div>
+                </figure>
+              </div>
             )}
-            <a
-              href="#free-samples"
-              className="inline-flex items-center justify-center rounded-md border border-rule bg-[var(--background)] px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
-            >
-              Inspect free sample configs ↓
-            </a>
-            <span className="font-mono text-xs text-ink-soft">
-              Launch price ${KIT_CONFIG.priceUsd} (regular ${KIT_CONFIG.standardPriceUsd}) · One-time payment · Instant ZIP download
-            </span>
           </div>
         </div>
       </section>
 
-      <div className="container mx-auto max-w-5xl space-y-16 px-5 pt-12">
+      <div className={useCobalt ? `${cobalt.frame} ${cobalt.kitDetails} space-y-16 pt-12` : 'container mx-auto max-w-5xl space-y-16 px-5 pt-12'}>
         {/* Free Sample Configs */}
         <section id="free-samples" className="scroll-mt-24 space-y-4">
           <div className="space-y-2">
@@ -345,7 +390,7 @@ export default async function KitPage({ params }: KitPageProps) {
                 <summary className="cursor-pointer text-base font-semibold text-ink">
                   {item.q}
                 </summary>
-                <p className="mt-2.5 max-w-3xl text-sm leading-6 text-ink-soft">{item.a}</p>
+                <p id={useCobalt && 'id' in item ? item.id : undefined} className="mt-2.5 max-w-3xl text-sm leading-6 text-ink-soft">{item.a}</p>
               </details>
             ))}
           </div>

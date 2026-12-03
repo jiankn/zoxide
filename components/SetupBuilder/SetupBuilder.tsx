@@ -52,7 +52,7 @@ export default function SetupBuilder({ locale }: { locale: string }) {
       : 'border-rule bg-paper text-ink hover:border-gray-400'}`;
 
   const controls = (
-    <div className="grid gap-x-4 gap-y-3 sm:grid-cols-[auto_1fr] sm:items-center">
+    <div data-setup-controls className="grid gap-x-4 gap-y-3 sm:grid-cols-[auto_1fr] sm:items-center">
       <span id={`${id}-os`} className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('System', '系统', 'OS')}</span>
       <div role="group" aria-labelledby={`${id}-os`} className="flex flex-wrap gap-1.5">
         {osList.map(o => (
@@ -112,10 +112,10 @@ export default function SetupBuilder({ locale }: { locale: string }) {
   ];
 
   return (
-    <div style={lineStyle} className="grid gap-x-9 gap-y-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="min-w-0">
+    <div data-setup-panel style={lineStyle} className="grid gap-x-9 gap-y-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div data-setup-main className="min-w-0">
         {controls}
-        <div className="mt-7">{route}</div>
+        <div data-setup-route className="mt-7">{route}</div>
         <p className="mt-6 text-[15px] text-ink-soft">
           {t('Full write-up for this system: ', '这个系统的完整教程：', 'この OS の詳しい手順：')}
           <Link href={platform.guide} className="font-semibold text-ink underline decoration-[var(--line)] decoration-2">{platform.name}</Link>
@@ -124,7 +124,7 @@ export default function SetupBuilder({ locale }: { locale: string }) {
           {t('Report a step that failed on your machine', '反馈在你机器上失败的步骤', '手元で失敗した手順を報告')}
         </Link>
       </div>
-      <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+      <aside data-setup-aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
         <TestReceipt receipt={receipt} locale={locale} />
         <div className="border-t-[1.5px] border-rule pt-4 lg:border-l-[1.5px] lg:border-t-0 lg:pl-5 lg:pt-0">
           <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('Already installed?', '已经装过了？', 'すでに導入済み？')}</p>
