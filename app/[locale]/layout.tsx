@@ -3,6 +3,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Providers } from "../providers";
+import AdsterraSocialBar from '@/components/Adsterra/AdsterraSocialBar';
 import Navigation from "@/components/Navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics/GoogleAnalytics";
@@ -140,6 +141,7 @@ export default async function LocaleLayout({
           <Providers>
             <Navigation />
             <main className="min-h-screen">{children}</main>
+            <AdsterraSocialBar />
             <Footer />
             <GoogleAnalytics />
           </Providers>

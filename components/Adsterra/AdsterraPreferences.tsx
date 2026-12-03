@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 
 type Choice = 'granted' | 'denied';
 
-const storageKey = 'zoxide-adsterra-consent-v1';
+const storageKey = 'zoxide-adsterra-consent-v2';
+const bannerStorageKey = 'zoxide-adsterra-consent-v1';
 const changeEvent = 'zoxide-adsterra-consent-change';
 const sixMonths = 180 * 24 * 60 * 60 * 1000;
 let tabChoice: Choice | null = null;
@@ -17,6 +18,11 @@ function getChoice(): Choice | null {
     const stored = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
     if (stored?.expires > Date.now() && (stored.choice === 'granted' || stored.choice === 'denied')) {
       return stored.choice;
+    }
+
+    const bannerChoice = JSON.parse(localStorage.getItem(bannerStorageKey) ?? 'null');
+    if (bannerChoice?.expires > Date.now() && bannerChoice.choice === 'denied') {
+      return 'denied';
     }
   } catch {
     return null;

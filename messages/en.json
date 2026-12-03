@@ -28,7 +28,7 @@
     "cookieSettings": "Cookie Settings",
     "adsterra": {
       "settings": "Adsterra settings",
-      "description": "Adsterra and its partners may use cookies and device information to deliver, personalize, and measure ads. Your choice does not affect access to the guides.",
+      "description": "Allow Adsterra to show on-page overlays and interstitial ads across the site? Adsterra and its partners may use cookies and device information to deliver, personalize, and measure ads.",
       "allow": "Allow Adsterra ads",
       "decline": "Decline Adsterra ads",
       "granted": "Adsterra ads are allowed.",
@@ -927,7 +927,7 @@
         "content": [
           "<strong>Google Analytics</strong>: We use Consent Mode to adjust measurement and cookie use to consent signals. Cookieless pings may be sent without consent. Google processes data under its own <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy Policy</a>.",
           "<strong>Google AdSense</strong>: Google and its partners may use cookies or similar technologies to serve, limit, personalize, and measure ads, subject to applicable consent choices. Personalized ads may be based on prior visits to this or other websites.",
-          "<strong>Adsterra</strong>: With your separate permission, selected English desktop guides load a banner that may share your IP address, browser and device information, page URL, and cookie identifiers with Adsterra and its ad partners to deliver, personalize, measure, and protect ads against fraud. We remember your choice in this browser for up to 180 days. You can change it anytime under Adsterra settings. See <a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterra’s Privacy Policy</a>.",
+          "<strong>Adsterra</strong>: With your separate permission, this site loads Adsterra Social Bar, which may show on-page overlays and interstitial ads on desktop and mobile. Adsterra and its ad partners may receive your IP address, browser and device information, page URL, and cookie identifiers to deliver, personalize, measure, and protect ads against fraud. We remember your choice in this browser for up to 180 days. You can change it anytime under Adsterra settings. See <a href=\"https://adsterra.com/privacy-policy-managed/\" rel=\"noopener noreferrer\">Adsterra’s Privacy Policy</a>.",
           "<strong>PVUV</strong>: Our site analytics measure page visits and, on selected English guides, successful copy actions. The copy event does not include the command or clipboard contents. See the <a href=\"https://www.pvuv.ai/privacy\" rel=\"noopener noreferrer\">PVUV Privacy Policy</a>.",
           "<strong>Your advertising choices</strong>: You can manage Google ad personalization through <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Ads Settings</a>. Google's CMP collects applicable consent choices; ad availability and personalization depend on those choices and Google's serving rules. Limited ads may be served without consent where supported."
         ]
