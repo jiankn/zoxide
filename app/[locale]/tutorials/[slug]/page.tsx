@@ -117,6 +117,15 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
   });
   // 规范化 markdown 内容：去除开头的 H1（ATX / Setext），避免与模板重复
   const normalizedContent = stripLeadingH1(normalizeZoxideFacts(content));
+  const TutorialHeading = tutorialMarkdownComponents.h2;
+  if (locale === 'en' && slug === 'fzf-integration' && typeof TutorialHeading === 'function') {
+    tutorialMarkdownComponents.h2 = (props) => (
+      <>
+        {props.children === 'zsh: open the picker with Space and Tab' && <KitCallout locale={locale} context="fzf-preview" />}
+        <TutorialHeading {...props} />
+      </>
+    );
+  }
   // 分类需要从翻译文件中获取，如果数据文件中的分类是中文，需要映射
   const categoryKey =
     tutorial.category === "入门教程"

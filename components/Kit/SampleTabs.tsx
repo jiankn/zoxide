@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import CommandBlock from '@/components/TaskGuides/CommandBlock';
 import { KIT_FREE_SAMPLES } from '@/lib/kit/config';
+import { trackKitEvent } from './KitView';
 
 export default function SampleTabs() {
   const [activeId, setActiveId] = useState<string>(KIT_FREE_SAMPLES[0].id);
@@ -37,7 +38,7 @@ export default function SampleTabs() {
       </div>
       <div className="space-y-4 p-5">
         <p className="text-sm leading-6 text-ink-soft">{active.summary}</p>
-        <CommandBlock code={active.code} locale="en" />
+        <CommandBlock code={active.code} locale="en" onCopy={() => trackKitEvent('kit_sample_copy', { sample: active.id })} />
       </div>
     </div>
   );

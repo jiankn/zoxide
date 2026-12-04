@@ -83,7 +83,11 @@ export default function middleware(request: NextRequest) {
   });
 
   // 执行 next-intl 中间件（这会处理语言检测和根路径重定向）
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+  if (/^\/kit\/success\/?$/.test(unlocalizedPath)) {
+    response.headers.set('Referrer-Policy', 'no-referrer');
+  }
+  return response;
 }
 
 export const config = {

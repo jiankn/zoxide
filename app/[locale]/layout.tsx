@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   title: "zoxide - A Smarter cd Command | Navigate Directories 10x Faster",
   description: "zoxide is a smarter cd command written in Rust. It learns your habits and lets you jump to any directory with just a few keystrokes. Supports fuzzy matching across all major shells.",
   keywords: "zoxide, smart cd command, cd alternative, how to use zoxide, zoxide quick start",
+  referrer: 'strict-origin-when-cross-origin',
 };
 
 export function generateStaticParams() {
@@ -86,12 +87,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <meta name="referrer" content="strict-origin-when-cross-origin" />
         <script
           defer
           src="https://www.pvuv.ai/f.js"
           data-site="dnzMxjuR"
           data-api="https://in.pvuv.ai"
+          data-exclude="/kit/success*,/zh/kit/success*,/ja/kit/success*"
           data-adguard="balanced"
         />
         {/* Set consent defaults before the Google Analytics tag loads. */}

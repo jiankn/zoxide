@@ -13,6 +13,12 @@
         "directory": ".open-next/assets",
         "binding": "ASSETS"
     },
+    "r2_buckets": [
+        {
+            "binding": "KIT_RELEASES",
+            "bucket_name": "zoxide-kit-private"
+        }
+    ],
     "services": [
         {
             "binding": "WORKER_SELF_REFERENCE",
@@ -23,5 +29,11 @@
     // Smart Placement: 自动将 Worker 放在最优位置执行
     "placement": {
         "mode": "smart"
+    },
+    "observability": {
+        "logs": {
+            "enabled": true,
+            "invocation_logs": false
+        }
     }
 }

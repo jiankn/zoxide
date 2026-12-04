@@ -8,13 +8,14 @@ import {
   KIT_BUNDLE_FILE_COUNT,
   KIT_BUNDLE_FILENAME,
   KIT_BUNDLE_SHA256,
-} from '@/lib/kit/bundle-data.generated';
+} from '@/lib/kit/bundle-manifest.generated';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: `Download ${KIT_CONFIG.name} — zoxide.org`,
   robots: { index: false, follow: false },
+  referrer: 'no-referrer',
 };
 
 interface SuccessPageProps {
@@ -28,6 +29,7 @@ export default async function KitSuccessPage({ params, searchParams }: SuccessPa
 
   const { session_id: sessionId } = await searchParams;
   const result = await verifyStripeCheckoutSession(sessionId);
+  if (result.ok) console.info(JSON.stringify({ event: 'kit_success_view' }));
 
   return (
     <div className="bg-[var(--background)] py-14">
@@ -41,11 +43,6 @@ export default async function KitSuccessPage({ params, searchParams }: SuccessPa
               <h1 className="text-2xl font-extrabold text-ink md:text-3xl">
                 Your {KIT_CONFIG.name} is ready
               </h1>
-              {result.customerEmail && (
-                <p className="text-sm text-ink-soft">
-                  Receipt email: <span className="font-mono text-ink">{result.customerEmail}</span>
-                </p>
-              )}
             </div>
 
             <div className="rounded-lg border border-rule bg-[var(--background)] p-5">
@@ -58,6 +55,7 @@ export default async function KitSuccessPage({ params, searchParams }: SuccessPa
                 </div>
                 <a
                   href={`/api/kit/download/?session_id=${encodeURIComponent(result.sessionId)}`}
+                  referrerPolicy="no-referrer"
                   className="shrink-0 rounded-md bg-ink px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-800"
                 >
                   Download ZIP →

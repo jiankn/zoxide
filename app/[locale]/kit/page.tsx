@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import SampleTabs from '@/components/Kit/SampleTabs';
+import KitView from '@/components/Kit/KitView';
+import KitStickyCheckout from '@/components/Kit/KitStickyCheckout';
 import {
   KIT_CONFIG,
   KIT_DIRECTORY_GROUPS,
@@ -14,7 +16,7 @@ import {
   KIT_BUNDLE_FILENAME,
   KIT_BUNDLE_FILES,
   KIT_BUNDLE_SHA256,
-} from '@/lib/kit/bundle-data.generated';
+} from '@/lib/kit/bundle-manifest.generated';
 import cobalt from '../cobalt.module.css';
 
 interface KitPageProps {
@@ -50,6 +52,7 @@ export default async function KitPage({ params }: KitPageProps) {
 
   return (
     <div className={useCobalt ? `${cobalt.kit} pb-20` : 'bg-[var(--background)] pb-20'}>
+      <KitView />
       {locale !== 'en' && (
         <div className="border-b border-rule bg-paper">
           <div className="container mx-auto max-w-5xl px-5 py-3 text-sm text-ink-soft">
@@ -61,7 +64,7 @@ export default async function KitPage({ params }: KitPageProps) {
       )}
 
       {/* Hero */}
-      <section className={useCobalt ? cobalt.hero : 'border-b border-rule bg-paper'}>
+      <section id="kit-hero" className={useCobalt ? cobalt.hero : 'border-b border-rule bg-paper'}>
         <div className={useCobalt ? cobalt.frame : 'container mx-auto max-w-5xl px-5 py-12 md:py-16'}>
           <div className={useCobalt ? cobalt.kitIntro : 'contents'}>
             <div className={useCobalt ? cobalt.kitBadges : 'flex flex-wrap items-center gap-2 font-mono text-xs font-semibold'}>
@@ -82,6 +85,9 @@ export default async function KitPage({ params }: KitPageProps) {
             <h1 className={useCobalt ? cobalt.display : 'mt-5 max-w-[24ch] text-3xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl'}>
               {KIT_CONFIG.name}
             </h1>
+            <p className={useCobalt ? cobalt.lede : 'mt-3 font-semibold text-ink'}>
+              Preview folders before you jump, open projects in your editor, and undo the setup if you change your mind.
+            </p>
 
             <p className={useCobalt ? cobalt.lede : 'mt-4 max-w-2xl text-lg leading-8 text-ink-soft'}>
               Modular, non-destructive shell configs for{' '}
@@ -116,9 +122,11 @@ export default async function KitPage({ params }: KitPageProps) {
               {hasCheckoutUrl ? (
                 <a
                   href={checkoutUrl}
+                  data-pvuv-event="kit_checkout_click"
+                  data-pvuv-placement="kit_hero"
                   className="inline-flex items-center justify-center rounded-md bg-ink px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-blue-800"
                 >
-                  Buy v{KIT_CONFIG.version} with Stripe — ${KIT_CONFIG.priceUsd}
+                  Get the kit — ${KIT_CONFIG.priceUsd}
                 </a>
               ) : (
                 <a
@@ -135,8 +143,11 @@ export default async function KitPage({ params }: KitPageProps) {
                 Inspect free sample configs ↓
               </a>
               <span className={useCobalt ? cobalt.kitPrice : 'font-mono text-xs text-ink-soft'}>
-                Launch price <strong className={useCobalt ? undefined : 'font-normal'}>${KIT_CONFIG.priceUsd}</strong> (regular ${KIT_CONFIG.standardPriceUsd}) · One-time payment · Instant ZIP download
+                <strong className={useCobalt ? undefined : 'font-normal'}>${KIT_CONFIG.priceUsd}</strong> · One-time payment · Instant ZIP download
               </span>
+              <a href="#kit-refunds" className="text-sm font-semibold text-blue-700 underline">
+                {KIT_CONFIG.refundDays}-day refund window
+              </a>
               {useCobalt && (
                 <span data-nosnippet="" className={cobalt.purchaseHelp}>
                   <a href="#kit-download-help">Already purchased?</a>
@@ -148,32 +159,19 @@ export default async function KitPage({ params }: KitPageProps) {
                 <figure className={cobalt.previewFrame}>
                   <figcaption className={cobalt.previewCaption}>
                     <span>Directory preview with <code>zi</code></span>
-                    <span>Illustrative session</span>
+                    <span>Recorded in PowerShell 7</span>
                   </figcaption>
-                  <div className={cobalt.terminal}>
-                    <div className={cobalt.terminalHeader}>
-                      <span className={cobalt.terminalLights} aria-hidden="true"><i /><i /><i /></span>
-                      <span>zsh · ~/work</span>
-                    </div>
-                    <div className={cobalt.terminalBody}>
-                      <code>~/work <span className={cobalt.terminalAccent}>$</span> zi</code>
-                      <div className={cobalt.terminalPanes}>
-                        <div>
-                          <span>Filter</span>
-                          <code>› api</code>
-                          <code className={cobalt.terminalSelected}>› api-gateway</code>
-                          <code>  api-client</code>
-                        </div>
-                        <div>
-                          <span>Directory tree</span>
-                          <code>api-gateway/</code>
-                          <code>├─ src/</code>
-                          <code>└─ README.md</code>
-                        </div>
-                      </div>
-                      <code className={cobalt.terminalAccent}>↳ ~/work/api-gateway</code>
-                    </div>
-                  </div>
+                  <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcSet="/kit/zi-powershell-still.webp" />
+                    <img
+                      src="/kit/zi-powershell.webp"
+                      alt="PowerShell: zi filters two project directories, previews src and README.md, and jumps to api-client."
+                      width={840}
+                      height={326}
+                      decoding="async"
+                      className={cobalt.terminal}
+                    />
+                  </picture>
                 </figure>
               </div>
             )}
@@ -182,6 +180,22 @@ export default async function KitPage({ params }: KitPageProps) {
       </section>
 
       <div className={useCobalt ? `${cobalt.frame} ${cobalt.kitDetails} space-y-16 pt-12` : 'container mx-auto max-w-5xl space-y-16 px-5 pt-12'}>
+        <section id="kit-workflows" className="scroll-mt-24 space-y-5">
+          <h2 className="text-2xl font-bold text-ink md:text-3xl">Eight workflows you can put to use</h2>
+          <p className="max-w-3xl text-base leading-7 text-ink-soft">
+            Bring the prewired modules into your existing shell, choose the workflows you want, and keep a backup of your profile.
+          </p>
+          <ul className="grid gap-x-8 gap-y-3 border-y border-rule py-4 text-ink sm:grid-cols-2">
+            <li>Preview a directory before jumping with <code>zi</code></li>
+            <li>Jump to a project and open it in your editor</li>
+            <li>Pick a project and switch to its tmux session</li>
+            <li>Jump straight to the top of your Git repository</li>
+            <li>Keep work and personal directory histories separate</li>
+            <li>Try replacing <code>cd</code> with a reversible setup</li>
+            <li>Move or merge your zoxide history between machines</li>
+            <li>Measure shell startup time before and after changes</li>
+          </ul>
+        </section>
         {/* Free Sample Configs */}
         <section id="free-samples" className="scroll-mt-24 space-y-4">
           <div className="space-y-2">
@@ -192,7 +206,7 @@ export default async function KitPage({ params }: KitPageProps) {
               Two complete sample files from the kit (free to copy)
             </h2>
             <p className="max-w-3xl text-base leading-7 text-ink-soft">
-              Because digital source files cannot be refunded once downloaded, read the actual code first. Both files below are included verbatim in the archive — paste them into your zsh setup right now to judge the style and quality.
+              These two zsh files are included in the archive. Read them here to see how the kit initializes zoxide and adds directory previews.
             </p>
           </div>
           <SampleTabs />
@@ -320,7 +334,7 @@ export default async function KitPage({ params }: KitPageProps) {
           </div>
         </section>
 
-        {/* Pricing + Strict No-Refund Policy */}
+        {/* Pricing and refund requests */}
         <section id="checkout" className="scroll-mt-24 rounded-xl border border-rule bg-paper p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="max-w-xl space-y-3">
@@ -340,15 +354,14 @@ export default async function KitPage({ params }: KitPageProps) {
             <div className="shrink-0 rounded-lg border border-rule bg-[var(--background)] p-5 md:w-72">
               <div className="flex items-baseline gap-2">
                 <span className="text-4xl font-extrabold text-ink">${KIT_CONFIG.priceUsd}</span>
-                <span className="font-mono text-xs text-ink-soft line-through">
-                  ${KIT_CONFIG.standardPriceUsd}
-                </span>
                 <span className="font-mono text-xs text-ink-soft">USD one-time</span>
               </div>
 
               {hasCheckoutUrl ? (
                 <a
                   href={checkoutUrl}
+                  data-pvuv-event="kit_checkout_click"
+                  data-pvuv-placement="kit_price"
                   className="mt-4 block w-full rounded-md bg-ink px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-800"
                 >
                   Buy with Stripe (${KIT_CONFIG.priceUsd}) →
@@ -365,18 +378,16 @@ export default async function KitPage({ params }: KitPageProps) {
             </div>
           </div>
 
-          {/* Explicit No-Refund Notice */}
-          <div className="mt-6 rounded-lg border border-rule border-l-4 border-l-[var(--state-caution)] bg-[var(--background)] p-4 text-sm leading-6 text-ink-soft">
+          <div id="kit-refunds" className="mt-6 scroll-mt-24 rounded-lg border border-rule bg-[var(--background)] p-4 text-sm leading-6 text-ink-soft">
             <p className="font-semibold text-ink">
-              Digital download — all sales are final (no refunds).
+              Try it for {KIT_CONFIG.refundDays} days
             </p>
             <p className="mt-1">
-              Because you receive immediate access to all unencrypted configuration files and scripts, refunds are not offered. Please review the full file list, tested environments, and both free sample scripts above before purchasing. If a script fails on one of the listed tested environments, send your{' '}
-              <code className="font-mono text-xs text-ink">verify-kit</code> output via the{' '}
+              Request a full refund within {KIT_CONFIG.refundDays} days of purchase through the{' '}
               <Link href={KIT_CONFIG.supportUrl} className="font-semibold text-ink underline">
                 Contact page
               </Link>{' '}
-              and I will fix it.
+              using the email on your Stripe receipt.
             </p>
           </div>
         </section>
@@ -386,16 +397,19 @@ export default async function KitPage({ params }: KitPageProps) {
           <h2 className="text-2xl font-bold text-ink">Frequently asked questions</h2>
           <div className="divide-y divide-rule rounded-xl border border-rule bg-paper">
             {KIT_FAQS.map((item) => (
-              <details key={item.q} className="group p-5 open:bg-[var(--background)]">
+              <details key={item.q} id={'id' in item ? item.id : undefined} open={'id' in item || undefined} className="group p-5 open:bg-[var(--background)]">
                 <summary className="cursor-pointer text-base font-semibold text-ink">
                   {item.q}
                 </summary>
-                <p id={useCobalt && 'id' in item ? item.id : undefined} className="mt-2.5 max-w-3xl text-sm leading-6 text-ink-soft">{item.a}</p>
+                <p className="mt-2.5 max-w-3xl text-sm leading-6 text-ink-soft">{item.a}</p>
               </details>
             ))}
           </div>
         </section>
       </div>
+      {useCobalt && hasCheckoutUrl && (
+        <KitStickyCheckout href={checkoutUrl} price={KIT_CONFIG.priceUsd} />
+      )}
     </div>
   );
 }

@@ -73,6 +73,15 @@ web/
 - ✅ 多语言支持（中文/英文/日文）
 - ✅ 简洁单栏布局
 
+## 付费配置包发布
+
+付费源码与 ZIP 保存在仓库之外。站点构建使用 Git 中的公开清单。新版本先在私有目录打包，再以清单记录的文件名上传到私有 R2 桶 `zoxide-kit-private`，之后提交清单并发布。GitHub Actions 在部署前从 R2 校验 SHA-256。购买者通过现有下载接口验单后获取 ZIP。
+
+```bash
+npm run build:kit -- /private/terminal-nav-kit /private/releases
+npx wrangler r2 object put zoxide-kit-private/terminal-nav-kit-v1.0.1.zip --remote --file /private/releases/terminal-nav-kit-v1.0.1.zip --content-type application/zip
+```
+
 ## 待办事项
 
 请参考项目根目录的 `zoxide项目待办.md` 文件。

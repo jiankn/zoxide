@@ -117,6 +117,8 @@ zoxide query --list`}</code></pre>
             <Link href="/about" className="mt-6 inline-block font-semibold text-blue-700 hover:text-blue-900">{t('How we test and maintain these guides', '我们如何测试与维护指南', 'ガイドの検証・更新方針')}</Link>
           </section>
 
+          <KitCallout locale={locale} context="home" />
+
           <section id="what-zoxide-does" className="scroll-mt-24">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">{guide.overview.title}</h2>
             <div className="max-w-3xl space-y-4 text-lg leading-8 text-gray-700">
@@ -193,8 +195,6 @@ zoxide query --list`}</code></pre>
               ))}
             </div>
           </section>
-
-          <KitCallout locale={locale} context="home" />
 
         </div>
       </div>

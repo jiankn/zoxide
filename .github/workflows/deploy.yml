@@ -18,6 +18,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify private kit release
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$(git ls-files -- kit/terminal-nav-kit lib/kit/bundle-data.generated.ts ':(glob)**/terminal-nav-kit-v*.zip')" ]]; then
+            echo "The public checkout contains paid kit files."
+            exit 1
+          fi
+          manifest=lib/kit/bundle-manifest.generated.ts
+          name=$(sed -n 's/^export const KIT_BUNDLE_FILENAME = "\([^"]*\)";$/\1/p' "$manifest")
+          expected=$(sed -n 's/^export const KIT_BUNDLE_SHA256 = "\([0-9a-f]*\)";$/\1/p' "$manifest")
+          test -n "$name" && test -n "$expected"
+          archive=$(mktemp)
+          trap 'rm -f "$archive"' EXIT
+          npx wrangler r2 object get "zoxide-kit-private/$name" --remote --file "$archive"
+          printf '%s  %s\n' "$expected" "$archive" | sha256sum -c -
       - name: Build and deploy
         run: |
           npx opennextjs-cloudflare build

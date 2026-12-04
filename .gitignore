@@ -41,6 +41,11 @@ yarn-error.log*
 .open-next
 .wrangler
 
+# Private paid-kit files must never enter the public checkout.
+/kit/terminal-nav-kit/
+/lib/kit/bundle-data.generated.ts
+terminal-nav-kit-v*.zip
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

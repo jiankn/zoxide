@@ -10,6 +10,7 @@ import {
   type SetupChoice, type ShellId,
 } from '@/data/setup-matrix';
 import TestReceipt from './TestReceipt';
+import KitCallout from '@/components/Kit/KitCallout';
 
 // 测试矩阵等其他组件通过这个事件切换生成器
 export const SETUP_CHOICE_EVENT = 'zoxide:setup-choice';
@@ -116,6 +117,7 @@ export default function SetupBuilder({ locale }: { locale: string }) {
       <div data-setup-main className="min-w-0">
         {controls}
         <div data-setup-route className="mt-7">{route}</div>
+        {locale === 'en' && <KitCallout locale={locale} context="builder" fzf={choice.fzf} />}
         <p className="mt-6 text-[15px] text-ink-soft">
           {t('Full write-up for this system: ', '这个系统的完整教程：', 'この OS の詳しい手順：')}
           <Link href={platform.guide} className="font-semibold text-ink underline decoration-[var(--line)] decoration-2">{platform.name}</Link>

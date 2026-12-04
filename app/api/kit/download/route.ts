@@ -1,24 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyStripeCheckoutSession } from '@/lib/kit/stripe';
+import { readKitArchive } from '@/lib/kit/archive';
 import {
-  KIT_BUNDLE_BASE64,
+  KIT_BUNDLE_BYTES,
   KIT_BUNDLE_FILENAME,
   KIT_BUNDLE_SHA256,
-} from '@/lib/kit/bundle-data.generated';
+} from '@/lib/kit/bundle-manifest.generated';
 
 export const dynamic = 'force-dynamic';
 
-function decodeBase64ToBytes(base64: string): Uint8Array {
-  if (typeof Buffer !== 'undefined') {
-    return new Uint8Array(Buffer.from(base64, 'base64'));
-  }
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
+const privateHeaders = {
+  'Cache-Control': 'no-store, private',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Referrer-Policy': 'no-referrer',
+};
 
 export async function GET(request: NextRequest) {
   const sessionId = request.nextUrl.searchParams.get('session_id');
@@ -36,23 +31,29 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(
       { error: verification.reason, message: verification.message },
-      { status, headers: { 'Cache-Control': 'no-store, private' } },
+      { status, headers: privateHeaders },
     );
   }
 
-  const zipBytes = decodeBase64ToBytes(KIT_BUNDLE_BASE64);
-  const arrayBuffer = zipBytes.buffer.slice(
-    zipBytes.byteOffset,
-    zipBytes.byteOffset + zipBytes.byteLength,
-  ) as ArrayBuffer;
+  let archive: ArrayBuffer;
+  try {
+    archive = await readKitArchive();
+  } catch {
+    console.error(JSON.stringify({ event: 'kit_archive_unavailable' }));
+    return NextResponse.json(
+      { error: 'archive_unavailable', message: 'The download is temporarily unavailable. Please try again or contact support with your receipt.' },
+      { status: 503, headers: privateHeaders },
+    );
+  }
 
-  return new NextResponse(arrayBuffer, {
+  console.info(JSON.stringify({ event: 'kit_zip_served', version: KIT_BUNDLE_FILENAME }));
+  return new NextResponse(archive, {
     status: 200,
     headers: {
       'Content-Type': 'application/zip',
       'Content-Disposition': `attachment; filename="${KIT_BUNDLE_FILENAME}"`,
-      'Content-Length': String(zipBytes.byteLength),
-      'Cache-Control': 'no-store, private',
+      'Content-Length': String(KIT_BUNDLE_BYTES),
+      ...privateHeaders,
       'X-Content-Type-Options': 'nosniff',
       'X-Kit-SHA256': KIT_BUNDLE_SHA256,
     },

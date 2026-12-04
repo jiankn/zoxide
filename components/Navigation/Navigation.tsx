@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Link, usePathname, useRouter } from '@/i18n/routing';
+import KitView from '@/components/Kit/KitView';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Globe } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
@@ -120,6 +121,7 @@ export default function Navigation() {
     { href: primary.commands, label: navCopy[3] },
     { href: primary.alternatives, label: navCopy[4] },
     { href: primary.doctor, label: 'zoxide-doctor' },
+    ...(locale === 'en' ? [{ href: '/kit', label: 'Starter Kit $9' }] : []),
   ];
   const switchLocale = async (newLocale: string) => {
     const currentPath = pathname || '/';
@@ -193,17 +195,20 @@ export default function Navigation() {
           </Link>
 
           {/* 桌面端导航 - 在lg断点才显示完整导航，md时隐藏避免重叠 */}
-          <div className="hidden xl:flex xl:h-full xl:items-stretch xl:gap-6 flex-shrink min-w-0">
+          <div className="hidden xl:flex xl:h-full xl:items-stretch xl:gap-4 2xl:gap-6 flex-shrink min-w-0">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
+                data-pvuv-event={item.href === '/kit' ? 'kit_cta_click' : undefined}
+                data-pvuv-placement={item.href === '/kit' ? 'nav' : undefined}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`group relative inline-flex items-center whitespace-nowrap text-[15px] font-semibold transition-colors ${isActive(item.href)
                   ? 'text-white'
                   : 'text-[#c9d2e3] hover:text-white'
                   }`}
               >
+                {item.href === '/kit' && <KitView placement="nav" />}
                 <span>{item.label}</span>
                 <span
                   className={`pointer-events-none absolute left-0 right-0 bottom-0 h-[3px] origin-left bg-[var(--line-zsh)] transition-all duration-300 ${isActive(item.href)
@@ -323,6 +328,8 @@ export default function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  data-pvuv-event={item.href === '/kit' ? 'kit_cta_click' : undefined}
+                  data-pvuv-placement={item.href === '/kit' ? 'nav_mobile' : undefined}
                   onClick={() => setIsOpen(false)}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={`group relative block px-4 py-2.5 text-[15px] font-semibold transition-colors ${isActive(item.href)
@@ -330,6 +337,7 @@ export default function Navigation() {
                     : 'text-[#c9d2e3] hover:bg-white/10'
                     }`}
                 >
+                  {item.href === '/kit' && <KitView placement="nav_mobile" />}
                   <span>{item.label}</span>
                   <span
                     className={`pointer-events-none absolute left-4 right-4 bottom-1 h-[3px] origin-left bg-[var(--line-zsh)] transition-all duration-300 ${isActive(item.href)

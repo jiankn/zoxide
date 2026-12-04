@@ -1,10 +1,6 @@
 export interface VerifiedStripeSession {
   ok: true;
   sessionId: string;
-  customerEmail: string | null;
-  amountTotal: number | null;
-  currency: string | null;
-  createdAt: number | null;
 }
 
 export interface FailedStripeSession {
@@ -16,6 +12,7 @@ export interface FailedStripeSession {
 export type StripeVerificationResult = VerifiedStripeSession | FailedStripeSession;
 
 const SESSION_ID_RE = /^cs_(live|test)_[A-Za-z0-9]+$/;
+const LIVE_KIT_PAYMENT_LINK_ID = 'plink_1UibyIGyZFspLS1SgCZjnUno';
 
 async function getRuntimeEnv(name: string): Promise<string | undefined> {
   if (process.env[name]) return process.env[name];
@@ -82,18 +79,16 @@ export async function verifyStripeCheckoutSession(sessionId: string | null | und
       payment_status?: string;
       status?: string;
       payment_link?: string | null;
-      amount_total?: number | null;
-      currency?: string | null;
-      created?: number | null;
-      customer_details?: { email?: string | null } | null;
-      customer_email?: string | null;
+      livemode?: boolean;
+      mode?: string;
     };
 
-    const expectedPaymentLinkId =
-      (await getRuntimeEnv('STRIPE_KIT_PAYMENT_LINK_ID')) || 'plink_1UibyIGyZFspLS1SgCZjnUno';
-    // Only enforce payment_link match when the session came from a live Payment Link
-    // (or when explicitly configured via env for test-mode validation).
-    if (expectedPaymentLinkId && data.payment_link && data.payment_link !== expectedPaymentLinkId) {
+    const live = trimmed.startsWith('cs_live_');
+    const expectedPaymentLinkId = live
+      ? (await getRuntimeEnv('STRIPE_KIT_PAYMENT_LINK_ID')) || LIVE_KIT_PAYMENT_LINK_ID
+      : (await getRuntimeEnv('STRIPE_KIT_TEST_PAYMENT_LINK_ID'));
+    if (!expectedPaymentLinkId || data.payment_link !== expectedPaymentLinkId ||
+        data.id !== trimmed || data.mode !== 'payment' || data.livemode !== live) {
       return {
         ok: false,
         reason: 'wrong_product',
@@ -101,11 +96,7 @@ export async function verifyStripeCheckoutSession(sessionId: string | null | und
       };
     }
 
-    const isPaidOrFreePromo =
-      data.payment_status === 'paid' ||
-      (data.status === 'complete' && data.payment_status === 'no_payment_required');
-
-    if (!isPaidOrFreePromo) {
+    if (data.status !== 'complete' || data.payment_status !== 'paid') {
       return {
         ok: false,
         reason: 'not_paid',
@@ -115,11 +106,7 @@ export async function verifyStripeCheckoutSession(sessionId: string | null | und
 
     return {
       ok: true,
-      sessionId: data.id || trimmed,
-      customerEmail: data.customer_details?.email || data.customer_email || null,
-      amountTotal: typeof data.amount_total === 'number' ? data.amount_total : null,
-      currency: data.currency || null,
-      createdAt: typeof data.created === 'number' ? data.created : null,
+      sessionId: trimmed,
     };
   } catch {
     return {

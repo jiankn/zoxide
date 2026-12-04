@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { getPrimaryPaths } from '@/data/search-intents';
 import Logo from '@/components/Logo/Logo';
 import { Github } from 'lucide-react';
+import KitView from '@/components/Kit/KitView';
 
 type FooterLink = { href: string; label: string };
 
@@ -15,7 +16,13 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
       <ul className="mt-4 space-y-2 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-white/80 transition-colors hover:text-white">
+            <Link
+              href={link.href}
+              data-pvuv-event={link.href === '/kit' ? 'kit_cta_click' : undefined}
+              data-pvuv-placement={link.href === '/kit' ? 'footer' : undefined}
+              className="text-white/80 transition-colors hover:text-white"
+            >
+              {link.href === '/kit' && <KitView placement="footer" />}
               {link.label}
             </Link>
           </li>
@@ -41,6 +48,7 @@ export default function Footer() {
         { href: '/download', label: t('links.download') },
         { href: '/tools/zoxide-doctor', label: t('links.doctor') },
         { href: '/tutorials/uninstall-zoxide', label: t('links.uninstall') },
+        ...(locale === 'en' ? [{ href: '/kit', label: 'Terminal Navigation Starter Kit' }] : []),
       ],
     },
     {

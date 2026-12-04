@@ -2,15 +2,13 @@
 
 export const KIT_CONFIG = {
   name: 'Terminal Navigation Starter Kit',
-  version: '1.0.0',
+  version: '1.0.1',
   priceUsd: 9,
-  standardPriceUsd: 12,
+  refundDays: 14,
   // Live Stripe Payment Link for Terminal Navigation Starter Kit v1.0 ($9 USD one-time)
   stripePaymentLink:
     process.env.NEXT_PUBLIC_STRIPE_KIT_PAYMENT_LINK ||
     'https://buy.stripe.com/fZufZhdtj3Ytc6Y94uaVa00',
-  stripePaymentLinkId:
-    process.env.STRIPE_KIT_PAYMENT_LINK_ID || 'plink_1UibyIGyZFspLS1SgCZjnUno',
   supportUrl: '/contact',
   githubUpstreamUrl: 'https://github.com/ajeetdsouza/zoxide',
 } as const;
@@ -193,11 +191,11 @@ export const KIT_FAQS = [
   },
   {
     q: 'Do you offer refunds?',
-    a: 'No. Because this is an instant digital download containing plain-text configs and scripts, all sales are final. Inspect the full file list, tested environments, and both free sample modules above before buying. If a script breaks on one of the listed tested environments, send your verify-kit output via the Contact page and I will fix it.',
+    a: 'Yes. Contact support within 14 days of purchase with the email on your Stripe receipt.',
   },
   {
     id: 'kit-download-help',
     q: 'How do I download the file and get v1.x updates?',
-    a: 'Right after Stripe checkout, you are redirected to a verified download page on zoxide.org with the zip file and SHA-256 checksum. Bookmark that link to re-download anytime, or reply to your Stripe receipt email if you ever need a fresh link or a v1.x update.',
+    a: 'Right after Stripe checkout, you are redirected to a verified download page on zoxide.org. Bookmark the link to download again. If you lose it, use the Contact page with the email on your Stripe receipt.',
   },
 ] as const;
