@@ -8,6 +8,7 @@ import {
   KIT_CONFIG,
   KIT_DIRECTORY_GROUPS,
   KIT_FAQS,
+  KIT_REFUND_POLICY,
   KIT_TEST_MATRIX,
 } from '@/lib/kit/config';
 import {
@@ -146,7 +147,7 @@ export default async function KitPage({ params }: KitPageProps) {
                 <strong className={useCobalt ? undefined : 'font-normal'}>${KIT_CONFIG.priceUsd}</strong> · One-time payment · Instant ZIP download
               </span>
               <a href="#kit-refunds" className="text-sm font-semibold text-blue-700 underline">
-                {KIT_CONFIG.refundDays}-day refund window
+                No refunds after download
               </a>
               {useCobalt && (
                 <span data-nosnippet="" className={cobalt.purchaseHelp}>
@@ -334,7 +335,7 @@ export default async function KitPage({ params }: KitPageProps) {
           </div>
         </section>
 
-        {/* Pricing and refund requests */}
+        {/* Pricing and refund policy */}
         <section id="checkout" className="scroll-mt-24 rounded-xl border border-rule bg-paper p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="max-w-xl space-y-3">
@@ -356,6 +357,9 @@ export default async function KitPage({ params }: KitPageProps) {
                 <span className="text-4xl font-extrabold text-ink">${KIT_CONFIG.priceUsd}</span>
                 <span className="font-mono text-xs text-ink-soft">USD one-time</span>
               </div>
+              <a href="#kit-refunds" className="mt-2 inline-block text-xs font-semibold text-blue-700 underline">
+                No refunds after download
+              </a>
 
               {hasCheckoutUrl ? (
                 <a
@@ -380,10 +384,15 @@ export default async function KitPage({ params }: KitPageProps) {
 
           <div id="kit-refunds" className="mt-6 scroll-mt-24 rounded-lg border border-rule bg-[var(--background)] p-4 text-sm leading-6 text-ink-soft">
             <p className="font-semibold text-ink">
-              Try it for {KIT_CONFIG.refundDays} days
+              Digital download refund policy
             </p>
             <p className="mt-1">
-              Request a full refund within {KIT_CONFIG.refundDays} days of purchase through the{' '}
+              {KIT_REFUND_POLICY} Review the{' '}
+              <a href="#free-samples" className="font-semibold text-ink underline">free sample configurations</a>{' '}
+              before buying.
+            </p>
+            <p className="mt-1">
+              If you need to request a refund before downloading, use the{' '}
               <Link href={KIT_CONFIG.supportUrl} className="font-semibold text-ink underline">
                 Contact page
               </Link>{' '}

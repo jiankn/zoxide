@@ -27,7 +27,9 @@ export default function KitStickyCheckout({ href, price }: { href: string; price
     >
       <div className="pointer-events-auto flex items-center gap-4 rounded-lg border border-rule bg-paper p-2 pl-4 shadow-lg">
         <KitView placement="kit_sticky" />
-        <span className="text-sm font-semibold text-ink">Starter Kit</span>
+        <a href="#kit-refunds" className="text-xs text-ink-soft underline">
+          No refunds after download
+        </a>
         <a
           className="rounded-md bg-[#1d4ed8] px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800"
           href={href}

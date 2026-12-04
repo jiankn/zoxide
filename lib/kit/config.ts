@@ -4,7 +4,6 @@ export const KIT_CONFIG = {
   name: 'Terminal Navigation Starter Kit',
   version: '1.0.1',
   priceUsd: 9,
-  refundDays: 14,
   // Live Stripe Payment Link for Terminal Navigation Starter Kit v1.0 ($9 USD one-time)
   stripePaymentLink:
     process.env.NEXT_PUBLIC_STRIPE_KIT_PAYMENT_LINK ||
@@ -12,6 +11,8 @@ export const KIT_CONFIG = {
   supportUrl: '/contact',
   githubUpstreamUrl: 'https://github.com/ajeetdsouza/zoxide',
 } as const;
+
+export const KIT_REFUND_POLICY = 'The Kit is a digital product. Once you download the ZIP, the purchase is non-refundable except where required by law.';
 
 export const KIT_FREE_SAMPLES = [
   {
@@ -190,8 +191,8 @@ export const KIT_FAQS = [
     a: 'No. This is an independent configuration kit maintained by Jacky Jian on zoxide.org. zoxide, fzf, eza, bat, fd, and ripgrep are all free and open-source tools — you are only paying for the tested integration configs, scripts, and troubleshooting playbooks.',
   },
   {
-    q: 'Do you offer refunds?',
-    a: 'Yes. Contact support within 14 days of purchase with the email on your Stripe receipt.',
+    q: 'What is the refund policy?',
+    a: `${KIT_REFUND_POLICY} You can review the free sample configurations before buying. For a refund request before downloading, contact support with the email on your Stripe receipt.`,
   },
   {
     id: 'kit-download-help',
