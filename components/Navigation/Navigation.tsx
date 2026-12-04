@@ -187,11 +187,8 @@ export default function Navigation() {
       <div className="container mx-auto max-w-7xl px-4 md:px-7">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo - 防止压缩，在中等屏幕时缩小 */}
-          <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0 min-w-0">
-            <Logo size={40} className="group-hover:opacity-85 transition-opacity" />
-            <span className="whitespace-nowrap text-[22px] font-extrabold tracking-[-0.01em] text-white">
-              {t('brandName')}
-            </span>
+          <Link href="/" className="group flex min-w-0 items-center">
+            <Logo label={t('brandName')} size={40} className="group-hover:opacity-85 transition-opacity" />
           </Link>
 
           {/* 桌面端导航 - 在lg断点才显示完整导航，md时隐藏避免重叠 */}

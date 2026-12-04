@@ -1,26 +1,19 @@
-'use client';
-
 import Image from 'next/image';
 
 interface LogoProps {
+  label: string;
   size?: number;
   className?: string;
 }
 
-/**
- * 导航 Logo 与站点 Favicon 复用同一份 icon.svg，
- * 保证品牌形象一致。
- */
-export default function Logo({ size = 24, className }: LogoProps) {
-  const mergedClass = [className].filter(Boolean).join(' ');
-
+export default function Logo({ label, size = 24, className }: LogoProps) {
   return (
     <Image
-      src="/icon.svg"
-      alt="zoxide logo"
-      width={size}
+      src="/zoxide-logo.svg"
+      alt={label}
+      width={Math.round(size * 286 / 64)}
       height={size}
-      className={mergedClass}
+      className={`h-auto max-w-full ${className ?? ''}`}
       priority
     />
   );

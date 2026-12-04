@@ -1,7 +1,1 @@
-<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <!-- 线路图站点标记：铺满画布的海军蓝底，绿色线路，白色站环 -->
-  <rect width="512" height="512" rx="112" fill="#14213d"/>
-  <rect x="0" y="216" width="512" height="80" fill="#00985f"/>
-  <circle cx="256" cy="256" r="152" fill="#ffffff" stroke="#00985f" stroke-width="70"/>
-  <circle cx="256" cy="256" r="60" fill="#14213d"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64"><title>zoxide.org · Cobalt Route</title><rect width="64" height="64" rx="15" fill="#2547D9"/><path d="M15 18h34L22 46h15" fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="46" r="6" fill="#BDF9D5"/></svg>

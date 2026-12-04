@@ -84,9 +84,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-6">
           {/* Logo、描述、非官方声明 */}
           <div className="col-span-2 space-y-3 md:pr-6">
-            <Link href="/" className="group inline-flex items-center gap-2">
-              <Logo size={48} className="transition-opacity group-hover:opacity-80" />
-              <span className="text-2xl font-bold tracking-tight text-white">zoxide</span>
+            <Link href="/" className="group inline-flex max-w-full items-center">
+              <Logo label="zoxide" size={48} className="transition-opacity group-hover:opacity-80" />
             </Link>
             <p className="text-sm text-white/80">{t('description')}</p>
             {/* 非官方声明：服务端渲染进每页 HTML，避免被误认为 zoxide 官方网站 */}
