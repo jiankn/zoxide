@@ -26,6 +26,7 @@ export default function Navigation() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const showUnofficialGuide = locale === 'en' && pathname === '/';
 
   // 点击外部关闭语言菜单
   useEffect(() => {
@@ -119,8 +120,9 @@ export default function Navigation() {
       <div className="container mx-auto max-w-7xl px-4 md:px-7">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo - 防止压缩，在中等屏幕时缩小 */}
-          <Link href="/" className="group flex min-w-0 items-center">
-            <Logo label={t('brandName')} size={40} className="group-hover:opacity-85 transition-opacity" />
+          <Link href="/" className={`group flex min-w-0 ${showUnofficialGuide ? 'flex-col items-start' : 'items-center'}`}>
+            <Logo label={t('brandName')} size={showUnofficialGuide ? 36 : 40} className="group-hover:opacity-85 transition-opacity" />
+            {showUnofficialGuide && <span className="pl-11 text-xs leading-none text-white/85">Unofficial guide</span>}
           </Link>
 
           {/* 桌面端导航 - 在lg断点才显示完整导航，md时隐藏避免重叠 */}

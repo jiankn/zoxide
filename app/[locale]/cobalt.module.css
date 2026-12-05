@@ -28,7 +28,12 @@
   padding-inline: 1rem;
 }
 
-.homeIntro,
+.homeIntro {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) 1.25rem;
+}
+
 .kitIntro {
   position: relative;
   display: grid;
@@ -39,8 +44,7 @@
   text-align: center;
 }
 
-/* Extend the solid hero behind the configuration or purchase panel. */
-.homeIntro::before,
+/* Extend the solid hero behind the purchase panel. */
 .kitIntro::before {
   position: absolute;
   z-index: -1;
@@ -65,6 +69,20 @@
   line-height: 1.5;
 }
 
+.homeIntro .display {
+  color: var(--ink);
+  font-size: clamp(1.75rem, 4vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.homeIntro .lede {
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: clamp(0.9375rem, 1.3vw, 1rem);
+  line-height: 1.55;
+}
+
 .guideNote {
   max-width: 82ch;
   color: #e6ecff;
@@ -72,13 +90,11 @@
   line-height: 1.5;
 }
 
-.homeIntro a,
 .kitIntro a {
   color: white;
   font-weight: 700;
 }
 
-.homeIntro a:focus-visible,
 .kitIntro a:focus-visible {
   outline-color: white;
 }
@@ -316,23 +332,6 @@
 }
 
 @media (max-width: 23.4375rem) {
-  .homeIntro {
-    gap: 0.5rem;
-    padding-block: 1rem;
-  }
-
-  .homeIntro .display {
-    max-width: none;
-    font-size: 1.6875rem;
-  }
-
-  .homeIntro .lede,
-  .homeIntro .guideNote,
-  .homeIntro .guideNote a {
-    font-size: 0.8125rem;
-    line-height: 1.45;
-  }
-
   .home [data-setup-controls] {
     grid-template-columns: 3.25rem minmax(0, 1fr);
   }
@@ -358,6 +357,12 @@
 @media (min-width: 48rem) {
   .frame {
     padding-inline: 1.75rem;
+  }
+
+  .homeIntro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
   }
 
   .kitSpotlight {

@@ -67,26 +67,31 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const home = await getTranslations('home');
   const useCobalt = locale === 'en';
+  const authorLink = (
+    <Link href="/about" className="text-sm underline">
+      {t('Independent guide by Jacky Jian', 'Jacky Jian 编写的独立指南', 'Jacky Jian による独立ガイド')}
+    </Link>
+  );
 
   return (
     <div className={useCobalt ? cobalt.home : 'flex flex-col'}>
       {/* 首屏：标题 + 配置生成器。生成器在服务端先渲染默认组合（macOS + zsh）的完整命令 */}
       <section id="setup-builder" className={useCobalt ? `scroll-mt-20 ${cobalt.hero}` : 'scroll-mt-20 border-b border-rule bg-[var(--background)]'}>
         <div className={useCobalt ? cobalt.frame : 'container mx-auto max-w-7xl px-4 pb-12 pt-8 md:px-7 md:pt-10'}>
-          <div className={useCobalt ? cobalt.homeIntro : 'contents'}>
-            <div className={useCobalt ? 'contents' : 'grid gap-x-9 gap-y-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start'}>
-              <h1 className={useCobalt ? cobalt.display : 'max-w-[20ch] text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink md:text-[44px]'}>
-                {home('title')}
-              </h1>
-              <p className={useCobalt ? cobalt.lede : 'text-[15px] leading-6 text-ink-soft'}>
-                {home('description')}
-              </p>
-            </div>
-            <p className={useCobalt ? cobalt.guideNote : 'mb-6 mt-4 max-w-[60ch] text-lg leading-7 text-ink'}>
-              {t('Choose your system and shell to check whether zoxide learns a new folder.', '选择系统和 Shell，验证 zoxide 能否记住一个新目录。', 'OS とシェルを選び、新しいディレクトリが記録されるか確認します。')}{' '}
-              <Link href="/about" className="text-sm underline">{t('Independent guide by Jacky Jian', 'Jacky Jian 编写的独立指南', 'Jacky Jian による独立ガイド')}</Link>
+          <div className={useCobalt ? cobalt.homeIntro : 'grid gap-x-9 gap-y-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start'}>
+            <h1 className={useCobalt ? cobalt.display : 'max-w-[20ch] text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink md:text-[44px]'}>
+              {home('title')}
+            </h1>
+            <p className={useCobalt ? cobalt.lede : 'text-[15px] leading-6 text-ink-soft'}>
+              {home('description')}
             </p>
           </div>
+          {!useCobalt && (
+            <p className="mb-6 mt-4 max-w-[60ch] text-lg leading-7 text-ink">
+              {locale === 'zh' ? '选择系统和 Shell，验证 zoxide 能否记住一个新目录。' : 'OS とシェルを選び、新しいディレクトリが記録されるか確認します。'}{' '}
+              {authorLink}
+            </p>
+          )}
           <SetupBuilder locale={locale} />
         </div>
       </section>
@@ -97,6 +102,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <section id="tested-findings" className="scroll-mt-24 border-t border-gray-200 pt-10">
             <h2 className="font-serif text-3xl font-bold">{t('What our tests can help you catch', '实测能帮你发现什么', '実測から分かった落とし穴')}</h2>
             <p className="mt-4 max-w-3xl leading-7 text-gray-600">{t('These findings come from the October 2026 tests documented in our guides. Follow each link for the environment, commands, output and limitations.', '以下结论来自教程中记录的 2026 年 10 月测试。链接内保留环境、命令、输出与适用边界。', '2026年10月のガイド内の検証に基づく結果です。環境・コマンド・出力・制限は各リンク先で確認できます。')}</p>
+            {useCobalt && <p className="mt-2 text-ink-soft">{authorLink}</p>}
             <div className="mt-8 grid gap-8 md:grid-cols-2">
               <article className="min-w-0">
                 <h3 className="text-xl font-semibold">{t('A healthy report can still miss a broken hook', 'healthy 报告也可能漏掉失效的 hook', 'healthy でも hook の問題は残る')}</h3>
