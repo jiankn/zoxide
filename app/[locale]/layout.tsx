@@ -90,7 +90,7 @@ export default async function LocaleLayout({
         <script
           defer
           src="https://www.pvuv.ai/f.js"
-          data-site="dnzMxjuR"
+          data-site="4pcYc9hH"
           data-api="https://in.pvuv.ai"
           data-exclude="/kit/success*,/zh/kit/success*,/ja/kit/success*"
           data-adguard="balanced"
