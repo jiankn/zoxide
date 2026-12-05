@@ -2,52 +2,62 @@ import { Link } from '@/i18n/routing';
 import { words } from '@/data/task-guides';
 import type { Receipt } from '@/data/setup-matrix';
 
-// 测试回执：已测 / 已测但有注意事项 / 未测。只陈述站内已有实测，不推断。
-export default function TestReceipt({ receipt, locale, compact = false }: { receipt: Receipt | null; locale: string; compact?: boolean }) {
+type ReceiptProps = { receipt: Receipt | null; locale: string };
+
+export function TestReceiptStatus({ receipt, locale }: ReceiptProps) {
   const t = (en: string, zh: string, ja: string) => words(locale, en, zh, ja);
-  const lang = locale === 'zh' || locale === 'ja' ? locale : 'en';
-
-  if (!receipt) {
-    return (
-      <div className="rounded-[14px] border-[1.5px] border-rule bg-paper p-[18px]" aria-live="polite">
-        <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('Test receipt', '测试回执', 'テスト記録')}</p>
-        <p className="mt-2 flex items-center gap-2.5 text-xl font-extrabold text-ink">
-          <span className="inline-block h-3.5 w-3.5 rounded-full bg-[var(--state-untested)]" aria-hidden="true" />
-          {t('Not tested yet', '还没测过', '未検証')}
-        </p>
-        <p className="mt-2 text-[15px] leading-6 text-ink-soft">
-          {t('Use the checks below to verify this shell on your machine.',
-            '可用本页的验证步骤检查本机配置。',
-            'このページの手順で手元の環境の動作を確認できます。')}
-        </p>
-      </div>
-    );
-  }
-
-  const caution = Boolean(receipt.caveat);
-  const recordLink = receipt.recordLabel === 'guide'
-    ? <Link href={receipt.record} className="font-bold text-ink underline decoration-[var(--line)] decoration-2">{t('Read the test write-up', '查看测试记录', 'テストの記録を読む')} →</Link>
-    : <a href={receipt.record} className="font-bold text-ink underline decoration-[var(--line)] decoration-2">{t('Open the archived output', '打开归档的原始输出', '保存した出力を開く')} →</a>;
+  const label = !receipt
+    ? t('Not tested yet', '还没测过', '未検証')
+    : receipt.caveat
+      ? t('Shell tested · fzf unverified', 'Shell 已测 · fzf 未验证', 'シェル検証済み・fzf は未検証')
+      : t('Shell initialization tested', '已验证 Shell 初始化', 'シェル初期化を検証済み');
+  const color = !receipt ? 'text-ink-soft' : receipt.caveat ? 'text-[#795006]' : 'text-[#196144]';
 
   return (
-    <div className="rounded-[14px] border-[1.5px] border-rule bg-paper p-[18px]" aria-live="polite">
-      <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('Test receipt', '测试回执', 'テスト記録')}</p>
-      <p className="mt-2 flex items-center gap-2.5 text-xl font-extrabold text-ink">
-        <span className={`inline-block h-3.5 w-3.5 rounded-full ${caution ? 'bg-[var(--state-caution)]' : 'bg-[var(--line)]'}`} aria-hidden="true" />
-        {t('Shell initialization tested', '已验证 Shell 初始化', 'シェル初期化を検証済み')}
-      </p>
-      {receipt.caveat && <p className="mt-2 text-[15px] leading-6 text-ink-soft">{receipt.caveat[lang]}</p>}
-      <dl className={`mt-3 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5 text-[15px] ${compact ? 'sm:grid-cols-[auto_1fr_auto_1fr]' : ''}`}>
-        <dt className="text-ink-soft">{t('Where', '环境', '環境')}</dt>
-        <dd className="m-0 font-mono text-[13.5px] tabular-nums text-ink">{receipt.where}</dd>
-        <dt className="text-ink-soft">zoxide</dt>
-        <dd className="m-0 font-mono text-[13.5px] tabular-nums text-ink">{receipt.zoxide}</dd>
-        <dt className="text-ink-soft">Shell</dt>
-        <dd className="m-0 font-mono text-[13.5px] tabular-nums text-ink">{receipt.shell}</dd>
-        <dt className="text-ink-soft">{t('Run on', '测试日期', '実施日')}</dt>
-        <dd className="m-0 font-mono text-[13.5px] tabular-nums text-ink">{receipt.date}</dd>
-      </dl>
-      <p className="mt-3.5 text-[15px]">{recordLink}</p>
+    <span className={'inline-flex items-center gap-1.5 text-sm font-bold ' + color}>
+      <span className="size-2 shrink-0 rounded-full bg-current" aria-hidden="true" />
+      {label}
+    </span>
+  );
+}
+
+// 只用站内回执呈现已经验证的范围。
+export default function TestReceipt({ receipt, locale, compact = false }: ReceiptProps & { compact?: boolean }) {
+  const t = (en: string, zh: string, ja: string) => words(locale, en, zh, ja);
+  const lang = locale === 'zh' || locale === 'ja' ? locale : 'en';
+  const recordClass = 'font-bold text-[var(--setup-link,var(--ink))] underline hover:decoration-2';
+  const columns = compact ? 'sm:grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]' : '';
+
+  return (
+    <div className="rounded-xl border border-[var(--setup-rule,var(--rule))] bg-[var(--setup-tint,var(--paper))] p-4" aria-live="polite">
+      <h2 className="text-lg leading-tight font-extrabold text-ink">{t('Test receipt', '测试回执', 'テスト記録')}</h2>
+      <p className="mt-2"><TestReceiptStatus receipt={receipt} locale={locale} /></p>
+      {receipt ? (
+        <>
+          {receipt.caveat && <p className="mt-2 text-sm text-ink-soft">{receipt.caveat[lang]}</p>}
+          <dl className={'mt-2.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px] text-ink-soft [&_dd]:[overflow-wrap:anywhere] [&_dd]:text-ink [&_dd]:tabular-nums ' + columns}>
+            <dt>{t('Where', '环境', '環境')}</dt>
+            <dd>{receipt.where}</dd>
+            <dt>zoxide</dt>
+            <dd>{receipt.zoxide}</dd>
+            <dt>Shell</dt>
+            <dd>{receipt.shell}</dd>
+            <dt>{t('Run on', '测试日期', '実施日')}</dt>
+            <dd><time dateTime={receipt.date}>{receipt.date}</time></dd>
+          </dl>
+          <p className="mt-2.5 text-sm">
+            {receipt.recordLabel === 'guide' ? (
+              <Link href={receipt.record} className={recordClass}>{t('Read the test write-up', '查看测试记录', 'テストの記録を読む')} →</Link>
+            ) : (
+              <a href={receipt.record} className={recordClass}>{t('Open the archived output', '打开归档的原始输出', '保存した出力を開く')} →</a>
+            )}
+          </p>
+        </>
+      ) : (
+        <p className="mt-2 text-sm text-ink-soft">
+          {t('Use the setup checks to verify this shell on your machine.', '可用本页的验证步骤检查本机配置。', 'このページの手順で手元の環境の動作を確認できます。')}
+        </p>
+      )}
     </div>
   );
 }

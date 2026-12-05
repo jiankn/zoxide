@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from '@/i18n/routing';
 import CommandBlock from '@/components/TaskGuides/CommandBlock';
 import { words } from '@/data/task-guides';
@@ -9,8 +9,8 @@ import {
   buildStops, choiceQuery, defaultChoice, osList, parseChoice, receiptFor, shellNames,
   type SetupChoice, type ShellId,
 } from '@/data/setup-matrix';
-import TestReceipt from './TestReceipt';
-import KitCallout from '@/components/Kit/KitCallout';
+import TestReceipt, { TestReceiptStatus } from './TestReceipt';
+import styles from './SetupBuilder.module.css';
 
 // 测试矩阵等其他组件通过这个事件切换生成器
 export const SETUP_CHOICE_EVENT = 'zoxide:setup-choice';
@@ -21,7 +21,6 @@ const stepAnchors = {
 };
 
 export default function SetupBuilder({ locale }: { locale: string }) {
-  const id = useId();
   const [choice, setChoice] = useState<SetupChoice>(defaultChoice);
   const t = (en: string, zh: string, ja: string) => words(locale, en, zh, ja);
 
@@ -45,60 +44,61 @@ export default function SetupBuilder({ locale }: { locale: string }) {
   const stops = buildStops(choice, locale);
   const receipt = receiptFor(choice);
   const primary = getPrimaryPaths(locale);
-  const lineStyle = { '--line': `var(--line-${choice.shell})` } as CSSProperties;
-
-  const segButton = (pressed: boolean) =>
-    `rounded-lg border-[1.5px] px-3.5 py-1.5 text-[15px] font-semibold transition-colors ${pressed
-      ? 'border-ink bg-ink text-white'
-      : 'border-rule bg-paper text-ink hover:border-gray-400'}`;
-
   const controls = (
-    <div data-setup-controls className="grid gap-x-4 gap-y-3 sm:grid-cols-[auto_1fr] sm:items-center">
-      <span id={`${id}-os`} className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('System', '系统', 'OS')}</span>
-      <div role="group" aria-labelledby={`${id}-os`} className="flex flex-wrap gap-1.5">
+    <div data-setup-controls className={styles.controls}>
+      <fieldset>
+        <legend>{t('System', '系统', 'OS')}</legend>
         {osList.map(o => (
-          <button key={o.id} type="button" aria-pressed={choice.os === o.id} className={segButton(choice.os === o.id)}
+          <button key={o.id} type="button" aria-pressed={choice.os === o.id} className={styles.selector}
             onClick={() => update({ ...choice, os: o.id, shell: o.shells.includes(choice.shell) ? choice.shell : o.shells[0] })}>
             {o.name}
           </button>
         ))}
-      </div>
-      <span id={`${id}-sh`} className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">Shell</span>
-      <div role="group" aria-labelledby={`${id}-sh`} className="flex flex-wrap gap-1.5">
+      </fieldset>
+      <fieldset>
+        <legend>Shell</legend>
         {platform.shells.map((s: ShellId) => (
-          <button key={s} type="button" aria-pressed={choice.shell === s} className={segButton(choice.shell === s)}
+          <button key={s} type="button" aria-pressed={choice.shell === s} className={styles.selector}
             onClick={() => update({ ...choice, shell: s })}>
             {shellNames[s]}
           </button>
         ))}
-      </div>
-      <span className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('Options', '选项', 'オプション')}</span>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold text-ink">
-        <label className="flex cursor-pointer items-center gap-2">
-          <input type="checkbox" className="h-[17px] w-[17px] accent-[var(--line)]" checked={choice.replaceCd}
+      </fieldset>
+      <fieldset className={styles.options}>
+        <legend>{t('Options', '选项', 'オプション')}</legend>
+        <label>
+          <input type="checkbox" checked={choice.replaceCd}
             onChange={e => update({ ...choice, replaceCd: e.target.checked })} />
           {t('Replace', '替换', '置き換え：')} <code className="font-mono text-[14px]">cd</code>
         </label>
-        <label className="flex cursor-pointer items-center gap-2">
-          <input type="checkbox" className="h-[17px] w-[17px] accent-[var(--line)]" checked={choice.fzf}
+        <label>
+          <input type="checkbox" checked={choice.fzf}
             onChange={e => update({ ...choice, fzf: e.target.checked })} />
           {t('Interactive picker (fzf)', '交互选择界面（fzf）', '対話選択（fzf）')}
         </label>
-      </div>
+      </fieldset>
     </div>
   );
 
   const route = (
-    <ol className="relative m-0 list-none p-0 before:absolute before:bottom-5 before:left-[15px] before:top-3.5 before:w-2 before:rounded before:bg-[var(--line)] before:transition-colors before:duration-300 before:content-['']" aria-label={t('Setup steps', '配置步骤', '設定手順')}>
+    <ol role="list" aria-labelledby="setup-steps-heading">
       {stops.map((stop, index) => (
-        <li key={stop.id} id={stepAnchors[stop.id]} className="relative scroll-mt-24 pb-6 pl-14 last:pb-0">
-          <span className="absolute left-[5px] top-0.5 h-7 w-7 rounded-full border-[6px] border-ink bg-paper" aria-hidden="true" />
-          <h3 className="text-[19px] font-extrabold leading-snug text-ink">
-            <span className="sr-only">{t('Step', '第', 'ステップ')} {index + 1}{t(': ', ' 步：', '：')}</span>{stop.title}
-          </h3>
-          <p className="mb-2 mt-0.5 max-w-[68ch] text-[15px] leading-6 text-ink-soft">{stop.lead}</p>
-          <CommandBlock code={stop.code} locale={locale} />
-          {stop.note && <p className="mt-2 max-w-[68ch] rounded-lg border border-[#ecd28a] bg-[#fff4d6] px-3 py-2 text-sm leading-6 text-[#5b4710]">{stop.note}</p>}
+        <li key={stop.id} id={stepAnchors[stop.id]} className={`${styles.step} scroll-mt-24`}>
+          <span className={styles.number} aria-hidden="true">{index + 1}</span>
+          <div className="min-w-0">
+            <h3 className="text-pretty text-[19px] leading-tight font-extrabold tracking-[-0.02em] text-ink sm:text-xl">
+              <span className="sr-only">{t('Step', '第', 'ステップ')} {index + 1}{t(': ', ' 步：', '：')}</span>{stop.title}
+            </h3>
+            <p className="mt-1 max-w-[68ch] text-sm leading-[1.45] text-ink-soft">{stop.lead}</p>
+            {stop.note && <p className="mt-2 rounded-md bg-[#fff4d6] px-2.5 py-2 text-sm leading-[1.45] text-[#5b4710]">{stop.note}</p>}
+          </div>
+          <div className={styles.command}>
+            <CommandBlock
+              code={stop.code}
+              locale={locale}
+              label={choice.os === 'nixos' && stop.id === 'install' ? 'configuration.nix' : shellNames[choice.shell]}
+            />
+          </div>
         </li>
       ))}
     </ol>
@@ -113,35 +113,44 @@ export default function SetupBuilder({ locale }: { locale: string }) {
   ];
 
   return (
-    <div data-setup-panel style={lineStyle} className="grid gap-x-9 gap-y-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div data-setup-main className="min-w-0">
-        {controls}
-        <div data-setup-route className="mt-7">{route}</div>
-        {locale === 'en' && <KitCallout locale={locale} context="builder" fzf={choice.fzf} />}
-        <p className="mt-6 text-[15px] text-ink-soft">
-          {t('Full write-up for this system: ', '这个系统的完整教程：', 'この OS の詳しい手順：')}
-          <Link href={platform.guide} className="font-semibold text-ink underline decoration-[var(--line)] decoration-2">{platform.name}</Link>
-        </p>
-        <Link href="/contact" className="mt-2 inline-block text-sm text-ink-soft underline">
-          {t('Report a step that failed on your machine', '反馈在你机器上失败的步骤', '手元で失敗した手順を報告')}
-        </Link>
+    <div data-setup-panel className={styles.panel}>
+      {controls}
+      <div className={styles.quickLinks}>
+        <a href="#setup-test-receipt" className="inline-flex min-h-10 items-center underline">
+          <TestReceiptStatus receipt={receipt} locale={locale} />
+        </a>
+        <a href="#setup-troubleshooting" className="inline-flex min-h-10 items-center font-bold underline">
+          {t('Troubleshoot', '排查问题', 'トラブル対処')}
+        </a>
       </div>
-      <aside data-setup-aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-        <TestReceipt receipt={receipt} locale={locale} />
-        <div className="border-t-[1.5px] border-rule pt-4 lg:border-l-[1.5px] lg:border-t-0 lg:pl-5 lg:pt-0">
-          <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-ink-soft">{t('Already installed?', '已经装过了？', 'すでに導入済み？')}</p>
-          <ul className="m-0 list-none p-0">
-            {symptoms.map(s => (
-              <li key={s.href} className="border-b border-rule last:border-b-0">
-                <Link href={s.href} className="block py-2.5 text-[15px] font-semibold text-ink hover:text-blue-700">
-                  {s.title}
-                  <span className="block text-[13.5px] font-normal text-ink-soft">{s.text}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </aside>
+      <div className={styles.content}>
+        <section data-setup-main className="min-w-0" aria-labelledby="setup-steps-heading">
+          <h2 id="setup-steps-heading" className="sr-only">{t('Setup steps', '配置步骤', '設定手順')}</h2>
+          <div data-setup-route>{route}</div>
+          <div className={styles.resources}>
+            <Link href={platform.guide}>{t(`Full ${platform.name} guide`, `${platform.name} 完整教程`, `${platform.name} の詳しい手順`)}</Link>
+            <Link href="/contact">{t('Report a failed step', '反馈失败的步骤', '失敗した手順を報告')}</Link>
+          </div>
+        </section>
+        <aside data-setup-aside className="grid min-w-0 gap-4">
+          <div id="setup-test-receipt" className="scroll-mt-24">
+            <TestReceipt receipt={receipt} locale={locale} />
+          </div>
+          <section id="setup-troubleshooting" className="scroll-mt-24">
+            <h2 className="mb-1 text-lg font-extrabold text-ink">{t('Already installed?', '已经装过了？', 'すでに導入済み？')}</h2>
+            <ul role="list" className="divide-y divide-[var(--setup-rule)]">
+              {symptoms.map(s => (
+                <li key={s.href}>
+                  <Link href={s.href} className="block py-2 text-sm font-bold text-[var(--setup-link)] hover:underline">
+                    {s.title}
+                    <span className="block text-[13px] font-normal text-ink-soft">{s.text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }
